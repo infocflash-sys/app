@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">misenvios</string>
+    <string name="splash_loading">Cargando...</string>
+    <string name="splash_error">Error al cargar el video</string>
 </resources>
