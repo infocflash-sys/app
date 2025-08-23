@@ -81,7 +81,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private void navigateToLogin() {
         // Crear intent para ir a la pantalla de login
-        Intent loginIntent = new Intent(SplashActivity.this, MainActivity.class);
+        Intent loginIntent = new Intent(SplashActivity.this, LoginActivity.class);
         startActivity(loginIntent);
         
         // Finalizar esta actividad para evitar que el usuario regrese

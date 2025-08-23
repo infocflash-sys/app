@@ -2,4 +2,22 @@
     <string name="app_name">misenvios</string>
     <string name="splash_loading">Cargando...</string>
     <string name="splash_error">Error al cargar el video</string>
+    
+    <!-- Login Activity -->
+    <string name="grupo_flash_logo">Logo GRUPO FLASH</string>
+    <string name="inicio_sesion">INICIO DE SESIÓN</string>
+    <string name="nombre_usuario">Nombre de usuario</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="seleccionar_empresa">Seleccionar empresa</string>
+    <string name="flash_logo">Logo FLASH</string>
+    <string name="flash_logistica">FLASH Logística &amp; Postal</string>
+    <string name="misenvios_logo">Logo MIS ENVIOS</string>
+    <string name="misenvios_logistica">MIS ENVIOS LOGISTICA A MEDIDA</string>
+    <string name="error_credenciales">Nombre de usuario o contraseña incorrecto</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="problemas_ingresar">¿Problemas para ingresar? Toca aquí.</string>
+    
+    <!-- Home Activity -->
+    <string name="home_welcome">Bienvenido a la aplicación</string>
+    <string name="home_description">Esta es la pantalla de inicio después del login exitoso</string>
 </resources>

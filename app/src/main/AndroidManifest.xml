@@ -25,6 +25,16 @@
             android:name=".MainActivity"
             android:exported="false"
             android:theme="@style/Theme.Misenvios" />
+            
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Misenvios" />
+            
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Misenvios" />
     </application>
 
 </manifest>

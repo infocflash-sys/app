@@ -3,4 +3,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="ic_launcher_background">#000000</color>
+    
+    <!-- Colores para la aplicación -->
+    <color name="flash_blue">#1F7CBF</color>
+    <color name="misenvios_green">#123F22</color>
+    <color name="login_button_orange">#F3A106</color>
+    <color name="error_red">#FF0000</color>
+    <color name="help_link_blue">#1F7CBF</color>
+    <color name="button_disabled_gray">#838383</color>
+    
+    <!-- Colores para modo oscuro -->
+    <color name="background_light">#FFFFFF</color>
+    <color name="background_dark">#000000</color>
+    <color name="text_primary_light">#000000</color>
+    <color name="text_primary_dark">#FFFFFF</color>
+    
+    <!-- Colores puros para fondos -->
+    <color name="pure_white">#FFFFFF</color>
+    <color name="pure_black">#000000</color>
 </resources>
