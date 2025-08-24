@@ -48,6 +48,7 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/username_input"
+                style="@style/Widget.Misenvios.TextInputEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="text"
@@ -68,6 +69,7 @@
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/password_input"
+                style="@style/Widget.Misenvios.TextInputEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
