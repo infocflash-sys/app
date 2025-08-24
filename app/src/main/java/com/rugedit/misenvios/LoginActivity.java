@@ -172,8 +172,10 @@ public class LoginActivity extends AppCompatActivity {
             // Login exitoso
             hideErrorMessage();
             
-            // Ir a la pantalla de inicio
+            // Ir a la pantalla de inicio con datos del usuario
             Intent homeIntent = new Intent(LoginActivity.this, HomeActivity.class);
+            homeIntent.putExtra("username", username);
+            homeIntent.putExtra("selectedCompany", selectedCompany);
             startActivity(homeIntent);
             
             // Finalizar esta actividad para evitar que el usuario regrese

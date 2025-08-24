@@ -18,6 +18,22 @@
     <string name="problemas_ingresar">¿Problemas para ingresar? Toca aquí.</string>
     
     <!-- Home Activity -->
-    <string name="home_welcome">Bienvenido a la aplicación</string>
-    <string name="home_description">Esta es la pantalla de inicio después del login exitoso</string>
+    <string name="company_logo">Logo de la empresa</string>
+    <string name="bienvenido">Bienvenido</string>
+    <string name="menu_principal">Menú principal</string>
+    <string name="reenviar_pendientes">Reenviar pendientes a servidor</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="privacy_policies">Privacy &amp; Policies</string>
+    
+    <!-- Strings para estadísticas -->
+    <string name="novedades_sin_enviar">Novedades \nsin enviar</string>
+    <string name="imagenes_sin_enviar">Imágenes \nsin enviar</string>
+    <string name="recorridos_sin_aceptar">Recorridos \nsin aceptar</string>
+    <string name="recorridos_sin_cerrar">Recorridos \nsin cerrar</string>
+    
+    <!-- Strings para iconos -->
+    <string name="icono_novedades">Icono de novedades</string>
+    <string name="icono_foto">Icono de foto</string>
+    <string name="icono_aceptar">Icono de aceptar</string>
+    <string name="icono_recorrido">Icono de recorrido</string>
 </resources>

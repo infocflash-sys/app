@@ -24,4 +24,7 @@
     
     <!-- Colores de bordes para inputs -->
     <color name="input_border_dark">#1F7CBF</color>
+    
+    <!-- Colores para botones del footer -->
+    <color name="footer_button_border">@color/black</color>
 </resources>
