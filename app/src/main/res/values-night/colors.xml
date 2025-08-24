@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores para modo oscuro -->
+    <color name="background_light">#000000</color>
+    <color name="background_dark">#000000</color>
+    <color name="text_primary_light">#FFFFFF</color>
+    <color name="text_primary_dark">#FFFFFF</color>
+    
+    <!-- Colores puros para fondos en modo oscuro -->
+    <color name="pure_white">#000000</color>
+    <color name="pure_black">#000000</color>
+    
+    <!-- Colores de bordes para inputs en modo oscuro -->
+    <color name="input_border_dark">#1F7CBF</color>
+</resources>

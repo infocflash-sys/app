@@ -50,7 +50,7 @@
     </style>
     
     <style name="Widget.Misenvios.InputField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">@color/black</item>
+        <item name="boxStrokeColor">@color/input_border_selector</item>
         <item name="hintTextColor">@color/text_primary_light</item>
         <item name="android:textColorHint">@color/text_primary_light</item>
     </style>
@@ -64,7 +64,7 @@
         <item name="cardCornerRadius">8dp</item>
         <item name="cardElevation">2dp</item>
         <item name="cardBackgroundColor">@color/white</item>
-        <item name="strokeColor">@color/black</item>
+        <item name="strokeColor">@color/text_primary_light</item>
         <item name="strokeWidth">1dp</item>
     </style>
 

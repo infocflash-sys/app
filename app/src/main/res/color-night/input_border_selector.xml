@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Estado enfocado: borde azul más brillante -->
+    <item android:state_focused="true" android:color="@color/flash_blue" />
+    
+    <!-- Estado normal: borde azul siempre visible (modo oscuro) -->
+    <item android:color="@color/input_border_dark" />
+</selector>
