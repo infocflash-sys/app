@@ -20,8 +20,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:maxWidth="600dp"
-            app:layout_constraintWidth_max="600dp"
+            android:maxWidth="400dp"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -337,7 +337,7 @@
             <!-- Botón Cerrar sesión -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cerrar_sesion_button"
-                style="@style/Widget.Misenvios.FooterButton"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
@@ -353,7 +353,7 @@
             <!-- Botón Privacy & Policies -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/privacy_policies_button"
-                style="@style/Widget.Misenvios.FooterButton"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"

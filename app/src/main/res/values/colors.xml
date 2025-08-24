@@ -13,8 +13,6 @@
     <color name="button_disabled_gray">#838383</color>
     
     <!-- Colores para modo oscuro -->
-    <color name="background_light">#FFFFFF</color>
-    <color name="background_dark">#000000</color>
     <color name="text_primary_light">#000000</color>
     <color name="text_primary_dark">#FFFFFF</color>
     
@@ -25,6 +23,4 @@
     <!-- Colores de bordes para inputs -->
     <color name="input_border_dark">#1F7CBF</color>
     
-    <!-- Colores para botones del footer -->
-    <color name="footer_button_border">@color/black</color>
 </resources>

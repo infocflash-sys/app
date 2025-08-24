@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Colores para modo oscuro -->
-    <color name="background_light">#000000</color>
-    <color name="background_dark">#000000</color>
     <color name="text_primary_light">#FFFFFF</color>
     <color name="text_primary_dark">#FFFFFF</color>
     
@@ -13,6 +11,4 @@
     <!-- Colores de bordes para inputs en modo oscuro -->
     <color name="input_border_dark">#1F7CBF</color>
     
-    <!-- Colores para botones del footer en modo oscuro -->
-    <color name="footer_button_border">@color/white</color>
 </resources>
