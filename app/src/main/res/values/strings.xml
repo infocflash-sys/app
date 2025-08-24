@@ -16,6 +16,7 @@
     <string name="error_credenciales">Nombre de usuario o contraseña incorrecto</string>
     <string name="ingresar">Ingresar</string>
     <string name="problemas_ingresar">¿Problemas para ingresar? Toca aquí.</string>
+    <string name="verificando_credenciales">Verificando credenciales...</string>
     
     <!-- Home Activity -->
     <string name="company_logo">Logo de la empresa</string>

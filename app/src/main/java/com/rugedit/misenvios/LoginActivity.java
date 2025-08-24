@@ -2,10 +2,14 @@ package com.rugedit.misenvios;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,6 +36,9 @@ public class LoginActivity extends AppCompatActivity {
     private TextView errorMessage;
     private MaterialButton loginButton;
     private TextView helpLink;
+    private LinearLayout loadingContainer;
+    private ProgressBar loadingProgress;
+    private TextView loadingText;
 
     // Estado
     private String selectedCompany = null;
@@ -62,6 +69,9 @@ public class LoginActivity extends AppCompatActivity {
         errorMessage = findViewById(R.id.error_message);
         loginButton = findViewById(R.id.login_button);
         helpLink = findViewById(R.id.help_link);
+        loadingContainer = findViewById(R.id.loading_container);
+        loadingProgress = findViewById(R.id.loading_progress);
+        loadingText = findViewById(R.id.loading_text);
     }
 
     private void setupListeners() {
@@ -167,25 +177,54 @@ public class LoginActivity extends AppCompatActivity {
         String username = usernameInput.getText() != null ? usernameInput.getText().toString() : "";
         String password = passwordInput.getText() != null ? passwordInput.getText().toString() : "";
 
-        // Validar login
-        if (TestLoginData.isValidLogin(username, password, selectedCompany)) {
-            // Login exitoso
-            hideErrorMessage();
-            
-            // Ir a la pantalla de inicio con datos del usuario
-            Intent homeIntent = new Intent(LoginActivity.this, HomeActivity.class);
-            homeIntent.putExtra("username", username);
-            homeIntent.putExtra("selectedCompany", selectedCompany);
-            startActivity(homeIntent);
-            
-            // Finalizar esta actividad para evitar que el usuario regrese
-            finish();
-        } else {
-            // Mostrar mensaje de error
-            String errorMsg = TestLoginData.getErrorMessage(username, password, selectedCompany);
-            showErrorMessage(errorMsg);
-        }
+        // Mostrar indicador de carga
+        showLoading();
+
+        // Simular proceso de verificación (en producción esto sería una llamada a API)
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            // Validar login
+            if (TestLoginData.isValidLogin(username, password, selectedCompany)) {
+                // Login exitoso
+                hideLoading();
+                hideErrorMessage();
+                
+                // Ir a la pantalla de inicio con datos del usuario
+                Intent homeIntent = new Intent(LoginActivity.this, HomeActivity.class);
+                homeIntent.putExtra("username", username);
+                homeIntent.putExtra("selectedCompany", selectedCompany);
+                startActivity(homeIntent);
+                
+                // Finalizar esta actividad para evitar que el usuario regrese
+                finish();
+            } else {
+                // Mostrar mensaje de error
+                hideLoading();
+                String errorMsg = TestLoginData.getErrorMessage(username, password, selectedCompany);
+                showErrorMessage(errorMsg);
+            }
+        }, 2000); // Simular 2 segundos de carga
     }
+
+    /*
+    // En lugar de:
+new Handler(Looper.getMainLooper()).postDelayed(() -> {
+    // Simulación
+}, 2000);
+
+// Se puede usar:
+apiService.login(username, password, selectedCompany)
+    .enqueue(new Callback<LoginResponse>() {
+        @Override
+        public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+            hideLoading();
+            // Manejar respuesta
+        }
+
+        @Override
+        public void onFailure(Call<LoginResponse> call, Throwable t) {
+            hideLoading();
+    */
+
 
     private void showErrorMessage(String message) {
         if (message != null) {
@@ -201,5 +240,52 @@ public class LoginActivity extends AppCompatActivity {
     private void showHelpMessage() {
         // Por ahora solo ocultamos el mensaje de error
         hideErrorMessage();
+    }
+
+    private void showLoading() {
+        // Mostrar indicador de carga
+        loadingContainer.setVisibility(View.VISIBLE);
+        
+        // Deshabilitar interacción
+        setInteractionEnabled(false);
+        
+        // Cambiar texto del botón
+        loginButton.setText(R.string.verificando_credenciales);
+    }
+
+    private void hideLoading() {
+        // Ocultar indicador de carga
+        loadingContainer.setVisibility(View.GONE);
+        
+        // Habilitar interacción
+        setInteractionEnabled(true);
+        
+        // Restaurar texto del botón
+        loginButton.setText(R.string.ingresar);
+    }
+
+    private void setInteractionEnabled(boolean enabled) {
+        // Habilitar/deshabilitar campos de entrada
+        usernameInput.setEnabled(enabled);
+        passwordInput.setEnabled(enabled);
+        
+        // Habilitar/deshabilitar opciones de empresa
+        flashOption.setEnabled(enabled);
+        misenviosOption.setEnabled(enabled);
+        
+        // Habilitar/deshabilitar botón de login
+        loginButton.setEnabled(enabled && isLoginDataValid());
+        
+        // Habilitar/deshabilitar enlace de ayuda
+        helpLink.setEnabled(enabled);
+    }
+
+    private boolean isLoginDataValid() {
+        String username = usernameInput.getText() != null ? usernameInput.getText().toString() : "";
+        String password = passwordInput.getText() != null ? passwordInput.getText().toString() : "";
+        
+        return !username.trim().isEmpty() && 
+               !password.trim().isEmpty() && 
+               (isFlashSelected || isMisenviosSelected);
     }
 }
