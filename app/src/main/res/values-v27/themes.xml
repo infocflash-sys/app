@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema específico para SplashActivity en API 27+ (con windowLayoutInDisplayCutoutMode) -->
+    <style name="Theme.Misenvios.Splash" parent="Base.Theme.Misenvios">
+        <item name="android:windowBackground">@android:color/black</item>
+        <!-- EdgeToEdge.enable() maneja automáticamente los colores de las barras del sistema -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>
