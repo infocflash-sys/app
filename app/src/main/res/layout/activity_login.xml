@@ -34,7 +34,7 @@
                 android:layout_marginBottom="32dp"
                 android:contentDescription="@string/grupo_flash_logo"
                 android:scaleType="fitCenter"
-                android:src="@drawable/grupoflash_logo_color" />
+                android:src="@drawable/logo_selector" />
 
             <!-- Título INICIO DE SESIÓN -->
             <TextView

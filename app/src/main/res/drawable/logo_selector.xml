@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Logo para modo oscuro -->
+    <item android:drawable="@drawable/grupoflash_logo_blanco2" android:state_enabled="false" />
+    
+    <!-- Logo para modo claro (por defecto) -->
+    <item android:drawable="@drawable/grupoflash_logo_color" />
+</selector>
