@@ -21,4 +21,7 @@
     <!-- Colores puros para fondos -->
     <color name="pure_white">#FFFFFF</color>
     <color name="pure_black">#000000</color>
+    
+    <!-- Colores de bordes para inputs -->
+    <color name="input_border_dark">#1F7CBF</color>
 </resources>
