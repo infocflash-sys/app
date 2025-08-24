@@ -26,15 +26,15 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Header con logo y colores dinámicos -->
-            <LinearLayout
-                android:id="@+id/header_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingTop="32dp"
-                android:paddingBottom="32dp">
+                         <!-- Header con logo y colores dinámicos -->
+             <LinearLayout
+                 android:id="@+id/header_container"
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:gravity="center_horizontal"
+                 android:orientation="vertical"
+                 android:paddingTop="16dp"
+                 android:paddingBottom="16dp">
 
                 <!-- Logo de la empresa (se cambiará dinámicamente) -->
                 <ImageView
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
 
-                android:layout_marginBottom="40dp"
+                android:layout_marginBottom="12dp"
                 android:text="@string/menu_principal"
                 android:textColor="@color/white"
                 android:textSize="16sp"
@@ -132,15 +132,14 @@
                              android:src="@drawable/icono_novedades"
                              app:tint="@color/login_button_orange" />
 
-                        <TextView
-                            android:id="@+id/novedades_count"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="10"
-                            android:textColor="@color/login_button_orange"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                                                 <TextView
+                             android:id="@+id/novedades_count"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginStart="8dp"
+                             android:textColor="@color/login_button_orange"
+                             android:textSize="22sp"
+                             android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -180,15 +179,14 @@
                              android:src="@drawable/icono_foto"
                              app:tint="@color/login_button_orange" />
 
-                        <TextView
-                            android:id="@+id/imagenes_count"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="10"
-                            android:textColor="@color/login_button_orange"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                                                 <TextView
+                             android:id="@+id/imagenes_count"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginStart="8dp"
+                             android:textColor="@color/login_button_orange"
+                             android:textSize="22sp"
+                             android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -236,15 +234,14 @@
                              android:src="@drawable/icono_aceptar"
                              app:tint="@color/login_button_orange" />
 
-                        <TextView
-                            android:id="@+id/recorridos_aceptar_count"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="2"
-                            android:textColor="@color/login_button_orange"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                                                 <TextView
+                             android:id="@+id/recorridos_aceptar_count"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginStart="8dp"
+                             android:textColor="@color/login_button_orange"
+                             android:textSize="22sp"
+                             android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -284,15 +281,14 @@
                              android:src="@drawable/icono_recorrido"
                              app:tint="@color/login_button_orange" />
 
-                        <TextView
-                            android:id="@+id/recorridos_cerrar_count"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="1"
-                            android:textColor="@color/login_button_orange"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
+                                                 <TextView
+                             android:id="@+id/recorridos_cerrar_count"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginStart="8dp"
+                             android:textColor="@color/login_button_orange"
+                             android:textSize="22sp"
+                             android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -318,8 +314,8 @@
                 android:id="@+id/reenviar_button"
                 style="@style/Widget.Misenvios.Button"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="36dp"
+                android:layout_height="49dp"
+                android:layout_marginTop="12dp"
                 android:layout_marginBottom="40dp"
                 android:backgroundTint="@color/login_button_orange"
                 android:text="@string/reenviar_pendientes"
@@ -341,12 +337,11 @@
             <!-- Botón Cerrar sesión -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cerrar_sesion_button"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Misenvios.FooterButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:background="@drawable/footer_button_background"
                 android:text="@string/cerrar_sesion"
                 android:textColor="@color/text_primary_light"
                 android:textSize="14sp"
@@ -358,12 +353,11 @@
             <!-- Botón Privacy & Policies -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/privacy_policies_button"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Misenvios.FooterButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:background="@drawable/footer_button_background"
                 android:text="@string/privacy_policies"
                 android:textColor="@color/help_link_blue"
                 android:textSize="14sp" />
