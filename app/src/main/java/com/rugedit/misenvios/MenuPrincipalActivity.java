@@ -122,7 +122,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             LinearLayout.LayoutParams.WRAP_CONTENT
         ));
         rowLayout.setOrientation(LinearLayout.HORIZONTAL);
-        rowLayout.setPadding(12, 18, 12, 18); // Aumentar padding vertical para más altura
+        rowLayout.setPadding(12, 30, 12, 30); // Aumentar padding vertical para más altura
         
         // Configurar color de fondo según el estado usando drawables específicos
         if (item.isAceptado()) {
