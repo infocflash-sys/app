@@ -37,9 +37,6 @@ public class EdgeToEdgeHelper {
         
         Window window = activity.getWindow();
         
-        // Configuración adicional para pantalla completa usando WindowCompat
-        WindowCompat.setDecorFitsSystemWindows(window, false);
-        
         // Configurar la apariencia de las barras del sistema
         WindowInsetsControllerCompat windowInsetsController = 
             WindowCompat.getInsetsController(window, window.getDecorView());
