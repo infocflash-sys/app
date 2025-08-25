@@ -11,4 +11,6 @@
     <!-- Colores de bordes para inputs en modo oscuro -->
     <color name="input_border_dark">#1F7CBF</color>
     
+    <!-- Colores para estados de recorridos en modo oscuro -->
+    <color name="recorrido_aceptado">#C3EBD1</color>
 </resources>

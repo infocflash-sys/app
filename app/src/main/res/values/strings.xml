@@ -23,6 +23,12 @@
     <string name="bienvenido">Bienvenido</string>
     <string name="menu_principal">Menú principal</string>
     <string name="reenviar_pendientes">Reenviar pendientes a servidor</string>
+    <string name="recorrido">Recorrido</string>
+    <string name="pendientes">Pendientes</string>
+    <string name="vencimiento">Vencimiento</string>
+    <string name="actualizar">Actualizar</string>
+    <string name="recorrido_aceptado_gestion">Recorrido aceptado en gestión</string>
+    <string name="recorrido_pendiente">Recorrido pendiente</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="privacy_policies">Privacy &amp; Policies</string>
     
@@ -37,4 +43,5 @@
     <string name="icono_foto">Icono de foto</string>
     <string name="icono_aceptar">Icono de aceptar</string>
     <string name="icono_recorrido">Icono de recorrido</string>
+    <string name="volver">Volver</string>
 </resources>

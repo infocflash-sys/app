@@ -31,10 +31,15 @@
             android:exported="false"
             android:theme="@style/Theme.Misenvios" />
             
-        <activity
-            android:name=".HomeActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Misenvios" />
-    </application>
+                    <activity
+                android:name=".HomeActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Misenvios" />
+            
+            <activity
+                android:name=".MenuPrincipalActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Misenvios" />
+        </application>
 
 </manifest>

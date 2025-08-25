@@ -97,7 +97,9 @@ public class HomeActivity extends AppCompatActivity {
     private void setupListeners() {
         // Botón menú principal
         menuPrincipalButton.setOnClickListener(v -> {
-            // TODO: Implementar navegación al menú principal
+            Intent menuIntent = new Intent(this, MenuPrincipalActivity.class);
+            menuIntent.putExtra("selectedCompany", homeData.getSelectedCompany());
+            startActivity(menuIntent);
         });
 
         // Botón reenviar pendientes
