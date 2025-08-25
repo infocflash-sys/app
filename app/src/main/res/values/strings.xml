@@ -42,4 +42,6 @@
     <string name="icono_aceptar">Icono de aceptar</string>
     <string name="icono_recorrido">Icono de recorrido</string>
     <string name="volver">Volver</string>
+    <string name="cargando_recorridos">Cargando recorridos...</string>
+    <string name="actualizando_datos">Actualizando datos...</string>
 </resources>

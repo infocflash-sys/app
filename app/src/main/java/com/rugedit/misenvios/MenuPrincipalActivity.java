@@ -2,6 +2,8 @@ package com.rugedit.misenvios;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -23,6 +25,8 @@ public class MenuPrincipalActivity extends AppCompatActivity {
     private ImageView companyLogo;
     private ImageView backButton;
     private LinearLayout recorridosContainer;
+    private LinearLayout loadingContainer;
+    private TextView loadingText;
     private MenuData menuData;
     private String selectedCompany;
 
@@ -59,6 +63,8 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         companyLogo = findViewById(R.id.company_logo);
         backButton = findViewById(R.id.back_button);
         recorridosContainer = findViewById(R.id.recorridos_container);
+        loadingContainer = findViewById(R.id.loading_container);
+        loadingText = findViewById(R.id.loading_text);
     }
 
     private void configureUIForCompany() {
@@ -104,14 +110,23 @@ public class MenuPrincipalActivity extends AppCompatActivity {
     }
 
     private void displayData() {
-        // Limpiar contenedor
-        recorridosContainer.removeAllViews();
+        // Mostrar indicador de carga inicialmente
+        showLoading(R.string.cargando_recorridos);
         
-        // Agregar filas de datos
-        for (MenuData.RecorridoItem item : menuData.getRecorridos()) {
-            View rowView = createRowView(item);
-            recorridosContainer.addView(rowView);
-        }
+        // Simular carga de datos (en producción esto sería una llamada real al servidor)
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            // Limpiar contenedor
+            recorridosContainer.removeAllViews();
+            
+            // Agregar filas de datos
+            for (MenuData.RecorridoItem item : menuData.getRecorridos()) {
+                View rowView = createRowView(item);
+                recorridosContainer.addView(rowView);
+            }
+            
+            // Ocultar indicador de carga
+            hideLoading();
+        }, 1500); // 1.5 segundos de simulación
     }
 
     private View createRowView(MenuData.RecorridoItem item) {
@@ -176,9 +191,28 @@ public class MenuPrincipalActivity extends AppCompatActivity {
     }
 
     private void refreshData() {
-        // TODO: Implementar actualización de datos desde servidor
-        // Por ahora solo refrescamos los datos locales
-        menuData = new MenuData();
-        displayData();
+        // Mostrar indicador de carga para actualización
+        showLoading(R.string.actualizando_datos);
+        
+        // Simular actualización de datos (en producción esto sería una llamada real al servidor)
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            // TODO: Implementar actualización de datos desde servidor
+            // Por ahora solo refrescamos los datos locales
+            menuData = new MenuData();
+            displayData();
+        }, 2000); // 2 segundos de simulación
+    }
+    
+    private void showLoading(int messageResId) {
+        loadingText.setText(messageResId);
+        loadingContainer.setVisibility(View.VISIBLE);
+        loadingContainer.setAlpha(0f);
+        loadingContainer.animate().alpha(1f).setDuration(300).start();
+    }
+    
+    private void hideLoading() {
+        loadingContainer.animate().alpha(0f).setDuration(300).withEndAction(() -> {
+            loadingContainer.setVisibility(View.GONE);
+        }).start();
     }
 }
