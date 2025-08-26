@@ -192,7 +192,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
 
     private void refreshData() {
         // Mostrar indicador de carga para actualización
-        //showLoading(R.string.actualizando_datos);
+        showLoading(R.string.actualizando_datos);
         
         // Simular actualización de datos (en producción esto sería una llamada real al servidor)
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
