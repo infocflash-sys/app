@@ -3,6 +3,9 @@ package com.rugedit.misenvios;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,6 +23,9 @@ public class HomeActivity extends AppCompatActivity {
     private TextView usernameText;
     private MaterialButton menuPrincipalButton;
     private TextView novedadesCount, imagenesCount, recorridosAceptarCount, recorridosCerrarCount;
+    private View reenviarLoadingContainer;
+    private TextView reenviarLoadingText;
+    private MaterialButton reenviarButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +64,9 @@ public class HomeActivity extends AppCompatActivity {
         imagenesCount = findViewById(R.id.imagenes_count);
         recorridosAceptarCount = findViewById(R.id.recorridos_aceptar_count);
         recorridosCerrarCount = findViewById(R.id.recorridos_cerrar_count);
+        reenviarLoadingContainer = findViewById(R.id.reenviar_loading_container);
+        reenviarLoadingText = findViewById(R.id.reenviar_loading_text);
+        reenviarButton = findViewById(R.id.reenviar_button);
     }
 
     private void configureUIForCompany() {
@@ -103,9 +112,8 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         // Botón reenviar pendientes
-        MaterialButton reenviarButton = findViewById(R.id.reenviar_button);
         reenviarButton.setOnClickListener(v -> {
-            // TODO: Implementar reenvío de pendientes
+            startReenviarPendientesFlow();
         });
 
         // Botón cerrar sesión
@@ -134,5 +142,39 @@ public class HomeActivity extends AppCompatActivity {
         imagenesCount.setText(String.valueOf(homeData.getImagenesPendientes()));
         recorridosAceptarCount.setText(String.valueOf(homeData.getRecorridosSinAceptar()));
         recorridosCerrarCount.setText(String.valueOf(homeData.getRecorridosSinCerrar()));
+    }
+
+    private void startReenviarPendientesFlow() {
+        showReenviarLoading(R.string.reenviando);
+        setInteractionEnabled(false);
+
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            // Simular finalización de reenvío
+            hideReenviarLoading();
+            setInteractionEnabled(true);
+            Toast.makeText(HomeActivity.this, R.string.luego_a_completarse, Toast.LENGTH_SHORT).show();
+        }, 2000);
+    }
+
+    private void showReenviarLoading(int messageResId) {
+        reenviarLoadingText.setText(messageResId);
+        reenviarLoadingContainer.setVisibility(View.VISIBLE);
+        reenviarLoadingContainer.setAlpha(0f);
+        reenviarLoadingContainer.animate().alpha(1f).setDuration(200).start();
+    }
+
+    private void updateReenviarLoadingText(int messageResId) {
+        reenviarLoadingText.setText(messageResId);
+    }
+
+    private void hideReenviarLoading() {
+        reenviarLoadingContainer.animate().alpha(0f).setDuration(200).withEndAction(() -> {
+            reenviarLoadingContainer.setVisibility(View.GONE);
+        }).start();
+    }
+
+    private void setInteractionEnabled(boolean enabled) {
+        menuPrincipalButton.setEnabled(enabled);
+        reenviarButton.setEnabled(enabled);
     }
 }

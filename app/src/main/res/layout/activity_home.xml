@@ -316,6 +316,11 @@
 
         </LinearLayout>
 
+            <!-- Contenedor para botón y overlay -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
             <!-- Botón Reenviar pendientes -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/reenviar_button"
@@ -335,6 +340,40 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginEnd="24dp"
                 app:iconTint="@color/text_primary_light" />
+
+            <!-- Overlay de loading para reenviar -->
+            <LinearLayout
+                android:id="@+id/reenviar_loading_container"
+                android:layout_width="match_parent"
+                android:layout_height="49dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="40dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:background="@color/loading_background_selector"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:id="@+id/reenviar_loading_progress"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="12dp"
+                    android:indeterminateTint="@color/login_button_orange" />
+
+                <TextView
+                    android:id="@+id/reenviar_loading_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reenviando"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            </FrameLayout>
 
             <!-- Footer con botones al pie de la activity -->
             <LinearLayout

@@ -44,4 +44,6 @@
     <string name="volver">Volver</string>
     <string name="cargando_recorridos">Cargando recorridos...</string>
     <string name="actualizando_datos">Actualizando datos...</string>
+    <string name="reenviando">Reenviando...</string>
+    <string name="luego_a_completarse">Luego a completarse</string>
 </resources>
