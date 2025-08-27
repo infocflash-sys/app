@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/scrollview_background_selector"
@@ -10,188 +11,203 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="0dp">
+        android:padding="0dp"
+        app:layout_constraintWidth_max="400dp">
+        <ImageView
+            android:id="@+id/logo_grupo_flash"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="44dp"
+            android:contentDescription="@string/grupo_flash_logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo_selector"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="400dp" />
 
-        <!-- Contenedor del contenido con ancho máximo -->
-        <LinearLayout
-            android:id="@+id/content_container"
+        <TextView
+            android:id="@+id/title_login"
+            style="@style/TextAppearance.Misenvios.Headline"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:maxWidth="400dp"
-            app:layout_constraintWidth_max="400dp"
-            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/inicio_sesion"
+            android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/logo_grupo_flash"
+            app:layout_constraintWidth_max="400dp" />
 
-            <!-- Logo GRUPO FLASH -->
-            <ImageView
-                android:id="@+id/logo_grupo_flash"
-                android:layout_width="280dp"
-                android:layout_height="100dp"
-                android:layout_marginTop="32dp"
-                android:layout_marginBottom="32dp"
-                android:contentDescription="@string/grupo_flash_logo"
-                android:scaleType="fitCenter"
-                android:src="@drawable/logo_selector" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/username_layout"
+            style="@style/Widget.Misenvios.InputField"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginEnd="24dp"
+            android:hint="@string/nombre_usuario"
+            app:endIconTint="@color/text_primary_light"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/title_login"
+            app:layout_constraintWidth_max="400dp">
 
-            <!-- Título INICIO DE SESIÓN -->
-            <TextView
-                android:id="@+id/title_login"
-                style="@style/TextAppearance.Misenvios.Headline"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
-                android:text="@string/inicio_sesion"
-                android:textSize="20sp" />
-
-            <!-- Campo Nombre de Usuario -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/username_layout"
-                style="@style/Widget.Misenvios.InputField"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/username_input"
+                style="@style/Widget.Misenvios.TextInputEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:hint="@string/nombre_usuario"
-                app:endIconTint="@color/text_primary_light">
+                android:inputType="text"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/username_input"
-                    style="@style/Widget.Misenvios.TextInputEditText"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/password_layout"
+            style="@style/Widget.Misenvios.InputField"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="24dp"
+            android:hint="@string/contrasena"
+            app:endIconMode="password_toggle"
+            app:endIconTint="@color/text_primary_light"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/username_layout"
+            app:layout_constraintWidth_max="400dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/password_input"
+                style="@style/Widget.Misenvios.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/company_selection_title"
+            style="@style/TextAppearance.Misenvios.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/seleccionar_empresa"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            app:layout_constraintTop_toBottomOf="@+id/password_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_max="400dp"/>
+
+        <LinearLayout
+            android:id="@+id/company_options_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/company_selection_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_max="400dp">
+
+            <!-- Opción FLASH -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/flash_option"
+                style="@style/Widget.Misenvios.CompanyOption"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:maxLines="1" />
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Campo Contraseña -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/password_layout"
-                style="@style/Widget.Misenvios.InputField"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
-                android:hint="@string/contrasena"
-                app:endIconMode="password_toggle"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                app:endIconTint="@color/text_primary_light">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/password_input"
-                    style="@style/Widget.Misenvios.TextInputEditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:maxLines="1" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Título Seleccionar Empresa -->
-            <TextView
-                android:id="@+id/company_selection_title"
-                style="@style/TextAppearance.Misenvios.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:text="@string/seleccionar_empresa"
-                android:textSize="18sp" />
-
-            <!-- Opciones de Empresa -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="24dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp">
-
-                <!-- Opción FLASH -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/flash_option"
-                    style="@style/Widget.Misenvios.CompanyOption"
-                    android:layout_width="0dp"
-                    android:layout_height="120dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?android:attr/selectableItemBackground">
-
-                    <LinearLayout
+                    <ImageView
+                        android:id="@+id/flash_logo"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center">
+                        android:contentDescription="@string/flash_logo"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/flash_logo_color" />
 
-                        <ImageView
-                            android:id="@+id/flash_logo"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:src="@drawable/flash_logo_color"
-                            android:contentDescription="@string/flash_logo"
-                            android:scaleType="fitCenter" />
+                </LinearLayout>
 
-                    </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                </com.google.android.material.card.MaterialCardView>
+            <!-- Opción MIS ENVIOS -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/misenvios_option"
+                style="@style/Widget.Misenvios.CompanyOption"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
 
-                <!-- Opción MIS ENVIOS -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/misenvios_option"
-                    style="@style/Widget.Misenvios.CompanyOption"
-                    android:layout_width="0dp"
-                    android:layout_height="120dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?android:attr/selectableItemBackground">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-                    <LinearLayout
+                    <ImageView
+                        android:id="@+id/misenvios_logo"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center">
+                        android:contentDescription="@string/misenvios_logo"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/misenvios_logo_color" />
 
-                        <ImageView
-                            android:id="@+id/misenvios_logo"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:src="@drawable/misenvios_logo_color"
-                            android:contentDescription="@string/misenvios_logo"
-                            android:scaleType="fitCenter" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
-                    </LinearLayout>
+        <TextView
+            android:id="@+id/error_message"
+            style="@style/TextAppearance.Misenvios.Error"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:minHeight="20dp"
+            android:text="@string/error_credenciales"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/company_options_container"
+            app:layout_constraintWidth_max="400dp" />
 
-                </com.google.android.material.card.MaterialCardView>
-
-            </LinearLayout>
-
-            <!-- Área de Mensaje de Error -->
-            <TextView
-                android:id="@+id/error_message"
-                style="@style/TextAppearance.Misenvios.Error"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:text="@string/error_credenciales"
-                android:visibility="gone"
-                android:minHeight="20dp" />
-
-            <!-- Indicador de Carga -->
-            <LinearLayout
-                android:id="@+id/loading_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:visibility="gone">
+        <!-- Indicador de Carga -->
+        <LinearLayout
+            android:id="@+id/loading_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/error_message"
+            app:layout_constraintWidth_max="400dp">
 
                 <ProgressBar
                     android:id="@+id/loading_progress"
@@ -210,35 +226,43 @@
 
             </LinearLayout>
 
-            <!-- Botón Ingresar -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/login_button"
-                style="@style/Widget.Misenvios.Button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="24dp"
-                android:text="@string/ingresar"
-                android:textSize="16sp"
-                android:enabled="false"
-                android:background="@drawable/login_button_background"
-                android:textColor="@color/text_primary_light"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                app:backgroundTint="@null" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/login_button"
+            style="@style/Widget.Misenvios.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/login_button_background"
+            android:enabled="false"
+            android:text="@string/ingresar"
+            android:textColor="@color/text_primary_light"
+            android:textSize="16sp"
+            app:backgroundTint="@null"
+            app:layout_constraintVertical_bias="1.0"
+            app:layout_constraintTop_toBottomOf="@+id/loading_container"
+            app:layout_constraintBottom_toTopOf="@+id/help_link"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_max="400dp" />
 
-            <!-- Enlace de Ayuda -->
-            <TextView
-                android:id="@+id/help_link"
-                style="@style/TextAppearance.Misenvios.Link"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/problemas_ingresar"
-                android:textSize="14sp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:padding="8dp" />
-
-        </LinearLayout>
+        <TextView
+            android:id="@+id/help_link"
+            style="@style/TextAppearance.Misenvios.Link"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="12dp"
+            android:padding="8dp"
+            android:text="@string/problemas_ingresar"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_max="400dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

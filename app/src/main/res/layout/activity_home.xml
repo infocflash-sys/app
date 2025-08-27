@@ -10,30 +10,22 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="0dp">
+        android:padding="0dp"
+        app:layout_constraintWidth_max="400dp">
 
-        <!-- Contenedor del contenido con ancho máximo -->
-        <LinearLayout
-            android:id="@+id/content_container"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:maxWidth="400dp"
-            app:layout_constraintWidth_max="400dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-                         <!-- Header con logo y colores dinámicos -->
-             <LinearLayout
-                 android:id="@+id/header_container"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:gravity="center_horizontal"
-                 android:orientation="vertical"
-                 android:paddingTop="16dp"
-                 android:paddingBottom="16dp">
+            <!-- Header con logo y colores dinámicos -->
+            <LinearLayout
+                android:id="@+id/header_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="24dp"
+                android:paddingBottom="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="400dp">
 
                 <!-- Logo de la empresa (se cambiará dinámicamente) -->
                 <ImageView
@@ -48,14 +40,16 @@
             <!-- Sección de bienvenida separada del header -->
             <LinearLayout
                 android:id="@+id/welcome_container"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:paddingTop="24dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:paddingBottom="32dp">
+                android:paddingBottom="32dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/header_container"
+                app:layout_constraintWidth_max="400dp">
 
                 <!-- Mensaje de bienvenida -->
                 <TextView
@@ -82,7 +76,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/menu_principal_button"
                 style="@style/Widget.Misenvios.Button"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:text="@string/menu_principal"
@@ -92,20 +86,24 @@
                 app:icon="@drawable/icono_menu"
                 app:iconGravity="textStart"
                 app:iconPadding="8dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/welcome_container"
+                app:layout_constraintWidth_max="400dp"
                 app:iconTint="@color/white" />
 
             <!-- Grid de estadísticas sin bordes ni fondo -->
             <LinearLayout
                 android:id="@+id/stats_grid"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="36dp"
                 android:layout_marginBottom="40dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/menu_principal_button"
+                app:layout_constraintWidth_max="400dp">
 
             <!-- Primera fila -->
             <LinearLayout
@@ -318,8 +316,13 @@
 
             <!-- Contenedor para botón y overlay -->
             <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:id="@+id/reenviar_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/stats_grid"
+                app:layout_constraintWidth_max="400dp">
 
             <!-- Botón Reenviar pendientes -->
             <com.google.android.material.button.MaterialButton
@@ -378,10 +381,15 @@
             <!-- Footer con botones al pie de la activity -->
             <LinearLayout
                 android:id="@+id/footer_buttons"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="32dp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/reenviar_container"
+                app:layout_constraintWidth_max="400dp">
 
             <!-- Botón Cerrar sesión -->
             <com.google.android.material.button.MaterialButton
@@ -412,8 +420,6 @@
                 android:textSize="14sp" />
 
             </LinearLayout>
-
-        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
