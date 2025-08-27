@@ -45,7 +45,7 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:paddingTop="24dp"
-                android:paddingBottom="32dp"
+                android:paddingBottom="22dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/header_container"
@@ -78,7 +78,8 @@
                 style="@style/Widget.Misenvios.Button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
                 android:text="@string/menu_principal"
                 android:textColor="@color/white"
                 android:textSize="16sp"
@@ -97,9 +98,10 @@
                 android:id="@+id/stats_grid"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="36dp"
-                android:layout_marginBottom="40dp"
+                android:layout_marginTop="40dp"
                 android:orientation="vertical"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/menu_principal_button"
@@ -318,7 +320,11 @@
             <FrameLayout
                 android:id="@+id/reenviar_container"
                 android:layout_width="0dp"
+                android:layout_marginTop="80dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/stats_grid"
@@ -329,9 +335,7 @@
                 android:id="@+id/reenviar_button"
                 style="@style/Widget.Misenvios.Button"
                 android:layout_width="match_parent"
-                android:layout_height="49dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="40dp"
+                android:layout_height="wrap_content"
                 android:backgroundTint="@color/login_button_orange"
                 android:text="@string/reenviar_pendientes"
                 android:textColor="@color/text_primary_light"
@@ -340,23 +344,27 @@
                 app:icon="@drawable/icono_actualizar"
                 app:iconGravity="textStart"
                 app:iconPadding="8dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                app:iconTint="@color/text_primary_light" />
+                app:layout_constraintTop_toBottomOf="@id/reenviar_loading_container"
+                app:iconTint="@color/text_primary_light"
+                app:layout_constraintWidth_max="400dp"/>
+
+            </FrameLayout>
 
             <!-- Overlay de loading para reenviar -->
             <LinearLayout
                 android:id="@+id/reenviar_loading_container"
                 android:layout_width="match_parent"
                 android:layout_height="49dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginBottom="40dp"
                 android:layout_marginStart="24dp"
                 android:layout_marginEnd="24dp"
                 android:gravity="center"
                 android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/stats_grid"
                 android:background="@drawable/loading_background_selector"
-                android:visibility="gone">
+                android:visibility="gone"
+                app:layout_constraintWidth_max="400dp">
 
                 <ProgressBar
                     android:id="@+id/reenviar_loading_progress"
@@ -376,18 +384,17 @@
 
             </LinearLayout>
 
-            </FrameLayout>
-
             <!-- Footer con botones al pie de la activity -->
             <LinearLayout
                 android:id="@+id/footer_buttons"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
                 android:orientation="horizontal"
+                android:layout_marginTop="20dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintVertical_bias="1.0"
                 app:layout_constraintTop_toBottomOf="@id/reenviar_container"
                 app:layout_constraintWidth_max="400dp">
 
