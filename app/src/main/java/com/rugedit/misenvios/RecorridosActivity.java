@@ -218,23 +218,28 @@ public class RecorridosActivity extends AppCompatActivity {
         
         // Configurar número de pieza
         TextView numeroView = view.findViewById(R.id.pieza_numero);
-        numeroView.setText(numero + ") Pieza: " + pieza.getNumeroPieza());
+        String piezaValor = pieza.getNumeroPieza();
+        numeroView.setText(getString(R.string.label_pieza, piezaValor));
         
         // Configurar destinatario
         TextView destinatarioView = view.findViewById(R.id.pieza_destinatario);
-        destinatarioView.setText("Destinatario: " + pieza.getDestinatario());
+        String destinatarioValor = pieza.getDestinatario();
+        destinatarioView.setText(getString(R.string.label_destinatario, destinatarioValor));
         
         // Configurar origen
         TextView origenView = view.findViewById(R.id.pieza_origen);
-        origenView.setText("Origen: " + pieza.getOrigen());
+        String origenValor = pieza.getOrigen();
+        origenView.setText(getString(R.string.label_origen, origenValor));
         
         // Configurar destino
         TextView destinoView = view.findViewById(R.id.pieza_destino);
-        destinoView.setText("Destino: " + pieza.getDestino());
+        String destinoValor = pieza.getDestino();
+        destinoView.setText(getString(R.string.label_destino, destinoValor));
         
         // Configurar localidad
         TextView localidadView = view.findViewById(R.id.pieza_localidad);
-        localidadView.setText("Localidad: " + pieza.getLocalidad());
+        String localidadValor = pieza.getLocalidad();
+        localidadView.setText(getString(R.string.label_localidad, localidadValor));
         
         // Configurar indicador de estado
         View estadoIndicator = view.findViewById(R.id.estado_indicator);

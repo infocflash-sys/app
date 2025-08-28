@@ -59,4 +59,9 @@
     <string name="ver_en_mapa">Ver en mapa</string>
     <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
     <string name="buscar_hint">Buscar...</string>
+    <string name="label_pieza">Pieza: %1$s</string>
+    <string name="label_destinatario">Destinatario: %1$s</string>
+    <string name="label_origen">Origen: %1$s</string>
+    <string name="label_destino">Destino: %1$s</string>
+    <string name="label_localidad">Localidad: %1$s</string>
 </resources>
