@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.button.MaterialButton;
 import com.rugedit.misenvios.data.MenuData;
 import com.rugedit.misenvios.data.TestLoginData;
 
@@ -27,6 +28,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
     private LinearLayout recorridosContainer;
     private LinearLayout loadingContainer;
     private TextView loadingText;
+    private MaterialButton actualizarButton;
     private MenuData menuData;
     private String selectedCompany;
 
@@ -65,6 +67,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         recorridosContainer = findViewById(R.id.recorridos_container);
         loadingContainer = findViewById(R.id.loading_container);
         loadingText = findViewById(R.id.loading_text);
+        actualizarButton = findViewById(R.id.actualizar_button);
     }
 
     private void configureUIForCompany() {
@@ -102,9 +105,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         });
 
         // Botón actualizar
-        View actualizarButton = findViewById(R.id.actualizar_button);
         actualizarButton.setOnClickListener(v -> {
-            // TODO: Implementar actualización de datos
             refreshData();
         });
     }
@@ -203,7 +204,34 @@ public class MenuPrincipalActivity extends AppCompatActivity {
     }
 
     private void refreshData() {
-            displayData();
+        // Deshabilitar botón para evitar múltiples clicks
+        actualizarButton.setEnabled(false);
+        actualizarButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
+        
+        // Mostrar loading
+        showLoading(R.string.actualizando_datos);
+        
+        // Simular delay de red
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            // Recargar datos
+            menuData = new MenuData();
+            
+            // Limpiar contenedor
+            recorridosContainer.removeAllViews();
+            
+            // Agregar filas de datos
+            for (MenuData.RecorridoItem item : menuData.getRecorridos()) {
+                View rowView = createRowView(item);
+                recorridosContainer.addView(rowView);
+            }
+            
+            // Ocultar loading
+            hideLoading();
+            
+            // Habilitar botón nuevamente
+            actualizarButton.setEnabled(true);
+            actualizarButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.login_button_orange));
+        }, 2000);
     }
     
     private void showLoading(int messageResId) {

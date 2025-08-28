@@ -176,5 +176,12 @@ public class HomeActivity extends AppCompatActivity {
     private void setInteractionEnabled(boolean enabled) {
         menuPrincipalButton.setEnabled(enabled);
         reenviarButton.setEnabled(enabled);
+        
+        // Cambiar color del botón reenviar según el estado
+        if (enabled) {
+            reenviarButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.login_button_orange));
+        } else {
+            reenviarButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
+        }
     }
 }

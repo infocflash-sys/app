@@ -36,6 +36,7 @@ public class RecorridosActivity extends AppCompatActivity {
     private TextView loadingText;
     private TextInputEditText searchInput;
     private MaterialButton actualizarButton;
+    private MaterialButton verMapaButton;
     
     // Data
     private RecorridoData recorridoData;
@@ -89,6 +90,7 @@ public class RecorridosActivity extends AppCompatActivity {
         loadingText = findViewById(R.id.loading_text);
         searchInput = findViewById(R.id.search_input);
         actualizarButton = findViewById(R.id.actualizar_button);
+        verMapaButton = findViewById(R.id.ver_mapa_button);
     }
 
     private void configureUIForCompany() {
@@ -145,6 +147,15 @@ public class RecorridosActivity extends AppCompatActivity {
         actualizarButton.setOnClickListener(v -> {
             actualizarDatos();
         });
+
+        // Botón ver en mapa
+        verMapaButton.setOnClickListener(v -> {
+            // TODO: Implementar navegación al mapa
+            // Intent intent = new Intent(this, MapaActivity.class);
+            // intent.putExtra("selectedCompany", selectedCompany);
+            // intent.putExtra("selectedRecorrido", selectedRecorrido);
+            // startActivity(intent);
+        });
     }
 
     private void realizarBusqueda(String query) {
@@ -153,9 +164,11 @@ public class RecorridosActivity extends AppCompatActivity {
     }
 
     private void actualizarDatos() {
-        // Simular actualización
+        // Simular actualización - solo deshabilitar botón actualizar
         actualizarButton.setEnabled(false);
-        actualizarButton.setText(R.string.actualizando_datos);
+        
+        // Cambiar color del botón actualizar a gris
+        actualizarButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
         
         // Mostrar loading
         showLoading(R.string.actualizando_datos);
@@ -172,9 +185,9 @@ public class RecorridosActivity extends AppCompatActivity {
             // Ocultar loading
             hideLoading();
             
-            // Restaurar botón
+            // Restaurar botón actualizar
             actualizarButton.setEnabled(true);
-            actualizarButton.setText(R.string.actualizar);
+            actualizarButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.login_button_orange));
             
             // Mostrar datos actualizados
             displayData();
@@ -219,14 +232,9 @@ public class RecorridosActivity extends AppCompatActivity {
         TextView destinoView = view.findViewById(R.id.pieza_destino);
         destinoView.setText("Destino: " + pieza.getDestino());
         
-        // Configurar localidad (solo si existe)
+        // Configurar localidad
         TextView localidadView = view.findViewById(R.id.pieza_localidad);
-        if (pieza.getLocalidad() != null && !pieza.getLocalidad().isEmpty()) {
-            localidadView.setText("Localidad: " + pieza.getLocalidad());
-            localidadView.setVisibility(View.VISIBLE);
-        } else {
-            localidadView.setVisibility(View.GONE);
-        }
+        localidadView.setText("Localidad: " + pieza.getLocalidad());
         
         // Configurar indicador de estado
         View estadoIndicator = view.findViewById(R.id.estado_indicator);

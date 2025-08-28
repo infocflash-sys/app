@@ -56,6 +56,7 @@
     <string name="destino">Destino</string>
     <string name="localidad">Localidad</string>
     <string name="cargando_piezas">Cargando piezas...</string>
+    <string name="ver_en_mapa">Ver en mapa</string>
     <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
     <string name="buscar_hint">Buscar...</string>
 </resources>
