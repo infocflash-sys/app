@@ -141,11 +141,11 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         rowLayout.setOrientation(LinearLayout.HORIZONTAL);
         rowLayout.setPadding(12, 30, 12, 30); // Aumentar padding vertical para más altura
         
-        // Configurar color de fondo según el estado usando drawables específicos
+        // Configurar color de fondo según el estado usando selectores que incluyen efectos de click
         if (item.isAceptado()) {
-            rowLayout.setBackground(ContextCompat.getDrawable(this, R.drawable.table_row_background_aceptado));
+            rowLayout.setBackground(ContextCompat.getDrawable(this, R.drawable.table_row_background_aceptado_selector));
         } else {
-            rowLayout.setBackground(ContextCompat.getDrawable(this, R.drawable.table_row_background_pendiente));
+            rowLayout.setBackground(ContextCompat.getDrawable(this, R.drawable.table_row_background_pendiente_selector));
         }
         
         // Columna 1: Recorrido
@@ -156,7 +156,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             1.0f
         ));
         codigoText.setText(item.getCodigo());
-        codigoText.setTextColor(ContextCompat.getColor(this, R.color.black));
+        codigoText.setTextColor(ContextCompat.getColor(this, R.color.text_primary_light));
         codigoText.setTextSize(14);
         codigoText.setGravity(android.view.Gravity.CENTER);
         
@@ -168,7 +168,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             1.0f
         ));
         pendientesText.setText(String.valueOf(item.getPendientes()));
-        pendientesText.setTextColor(ContextCompat.getColor(this, R.color.black));
+        pendientesText.setTextColor(ContextCompat.getColor(this, R.color.text_primary_light));
         pendientesText.setTextSize(14);
         pendientesText.setGravity(android.view.Gravity.CENTER);
         
@@ -180,7 +180,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
             1.0f
         ));
         vencimientoText.setText(item.getVencimiento());
-        vencimientoText.setTextColor(ContextCompat.getColor(this, R.color.black));
+        vencimientoText.setTextColor(ContextCompat.getColor(this, R.color.text_primary_light));
         vencimientoText.setTextSize(14);
         vencimientoText.setGravity(android.view.Gravity.CENTER);
         
@@ -188,6 +188,16 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         rowLayout.addView(codigoText);
         rowLayout.addView(pendientesText);
         rowLayout.addView(vencimientoText);
+        
+        // Hacer la fila clickeable para navegar a RecorridosActivity
+        rowLayout.setClickable(true);
+        rowLayout.setFocusable(true);
+        rowLayout.setOnClickListener(v -> {
+            Intent intent = new Intent(this, RecorridosActivity.class);
+            intent.putExtra("selectedCompany", selectedCompany);
+            intent.putExtra("selectedRecorrido", item.getCodigo());
+            startActivity(intent);
+        });
         
         return rowLayout;
     }

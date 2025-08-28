@@ -10,7 +10,14 @@
     
     <!-- Colores de bordes para inputs en modo oscuro -->
     <color name="input_border_dark">#1F7CBF</color>
-    
-    <!-- Colores para estados de recorridos en modo oscuro -->
-    <color name="recorrido_aceptado">#C3EBD1</color>
+
+    <!-- Colores para estados de recorridos -->
+    <color name="recorrido_aceptado">#123F22</color>
+    <color name="aceptado">#123F22</color>
+    <color name="aceptado_pressed">#188B63</color>
+    <color name="aceptado_focused">#188B63</color>
+    <color name="recorrido_pendiente">#404040</color>
+    <color name="pendiente">#404040</color>
+    <color name="pendiente_pressed">#6F6562</color>
+    <color name="pendiente_focused">#6F6562</color>
 </resources>

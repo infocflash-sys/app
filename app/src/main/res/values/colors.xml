@@ -27,4 +27,11 @@
     
     <!-- Colores para estados de recorridos -->
     <color name="recorrido_aceptado">#C3EBD1</color>
+    <color name="aceptado">#C3EBD1</color>
+    <color name="aceptado_pressed">#A8D4B8</color>
+    <color name="aceptado_focused">#B8DCC6</color>
+    <color name="recorrido_pendiente">#F5F5F5</color>
+    <color name="pendiente">#FFFFFF</color>
+    <color name="pendiente_pressed">#F0F0F0</color>
+    <color name="pendiente_focused">#F5F5F5</color>
 </resources>

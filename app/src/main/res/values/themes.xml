@@ -52,7 +52,7 @@
     <style name="Widget.Misenvios.InputField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxStrokeColor">@color/input_border_selector</item>
         <item name="hintTextColor">@color/text_primary_light</item>
-        <item name="android:textColorHint">@color/text_primary_light</item>
+        <item name="android:textColorHint">@color/button_disabled_gray</item>
     </style>
     
     <style name="Widget.Misenvios.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">

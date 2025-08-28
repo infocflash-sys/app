@@ -46,4 +46,16 @@
     <string name="actualizando_datos">Actualizando datos...</string>
     <string name="reenviando">Reenviando...</string>
     <string name="luego_a_completarse">Luego a completarse</string>
+    
+    <!-- Recorridos Activity -->
+    <string name="recorridos">Recorridos</string>
+    <string name="buscar">Buscar</string>
+    <string name="pieza">Pieza</string>
+    <string name="destinatario">Destinatario</string>
+    <string name="origen">Origen</string>
+    <string name="destino">Destino</string>
+    <string name="localidad">Localidad</string>
+    <string name="cargando_piezas">Cargando piezas...</string>
+    <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
+    <string name="buscar_hint">Buscar...</string>
 </resources>
