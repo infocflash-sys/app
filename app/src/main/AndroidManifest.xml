@@ -45,6 +45,10 @@
                 android:name=".RecorridosActivity"
                 android:exported="false"
                 android:theme="@style/Theme.Misenvios" />
+            <activity
+                android:name=".EnvioNovedadesActivity"
+                android:exported="false"
+                android:theme="@style/Theme.Misenvios" />
         </application>
 
 </manifest>

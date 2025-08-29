@@ -270,12 +270,11 @@ public class RecorridosActivity extends AppCompatActivity {
         
         // Configurar click listener para navegar a envio de novedades
         view.setOnClickListener(v -> {
-            // TODO: Navegar a EnvioNovedadesActivity
-            // Intent intent = new Intent(this, EnvioNovedadesActivity.class);
-            // intent.putExtra("selectedCompany", selectedCompany);
-            // intent.putExtra("selectedRecorrido", selectedRecorrido);
-            // intent.putExtra("selectedPieza", pieza.getNumeroPieza());
-            // startActivity(intent);
+            Intent intent = new Intent(this, EnvioNovedadesActivity.class);
+            intent.putExtra("selectedCompany", selectedCompany);
+            intent.putExtra("selectedRecorrido", selectedRecorrido);
+            intent.putExtra("selectedPieza", pieza.getNumeroPieza());
+            startActivity(intent);
         });
         
         return view;

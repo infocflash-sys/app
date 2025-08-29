@@ -57,11 +57,26 @@
     <string name="localidad">Localidad</string>
     <string name="cargando_piezas">Cargando piezas...</string>
     <string name="ver_en_mapa">Ver en mapa</string>
-    <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
     <string name="buscar_hint">Buscar...</string>
     <string name="label_pieza">Pieza: %1$s</string>
     <string name="label_destinatario">Destinatario: %1$s</string>
     <string name="label_origen">Origen: %1$s</string>
     <string name="label_destino">Destino: %1$s</string>
     <string name="label_localidad">Localidad: %1$s</string>
+
+    <!-- envio de novedades Activity -->
+    <string name="envio_de_novedades">Envío de novedades</string>
+    <string name="estado">Estado</string>
+    <string name="vinculo">Vínculo</string>
+    <string name="datos_de_recepcion">Datos de recepción</string>
+    <string name="dni">DNI</string>
+    <string name="nombre">Nombre</string>
+    <string name="fecha_de_nacimiento">Fecha de nacimiento</string>
+    <string name="tomar_fotografia">Tomar fotografía</string>
+    <string name="enviar">Enviar</string>
+    <string name="imagen_cargada_correctamente">Imagen cargada correctamente.</string>
+    <string name="imagen_no_cargada">La imagen no se cargo correctamente intentelo nuevamente</string>
+    <string name="cargando_imagen">Cargando imagen...</string>
+    <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
+
 </resources>
