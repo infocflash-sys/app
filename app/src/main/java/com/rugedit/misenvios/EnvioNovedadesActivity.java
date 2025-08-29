@@ -211,9 +211,10 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
             }
         });
 
-        // Botón tomar fotografía
+        // Botón tomar fotografía -> abrir activity integrada de cámara
         tomarFotoButton.setOnClickListener(v -> {
-            tomarFotografia();
+            Intent intent = new Intent(this, TomarFotografiaActivity.class);
+            startActivityForResult(intent, 1001);
         });
 
         // Botón enviar
@@ -229,29 +230,18 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         fechaNacimientoInput.setText("");
     }
 
-    private void tomarFotografia() {
-        // Deshabilitar botón durante la carga
-        tomarFotoButton.setEnabled(false);
-        
-        // Mostrar loading con ProgressBar
-        mostrarEstadoImagen(R.string.cargando_imagen, R.color.login_button_orange, true);
-        
-        // Simular toma de fotografía
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // Simular éxito (90% de probabilidad)
-            boolean exito = Math.random() > 0.1;
-            
-            if (exito) {
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1001) {
+            if (resultCode == RESULT_OK) {
                 imagenCargada = true;
                 mostrarEstadoImagen(R.string.imagen_cargada_correctamente, R.color.recorrido_aceptado, false);
             } else {
                 imagenCargada = false;
                 mostrarEstadoImagen(R.string.imagen_no_cargada, R.color.error_red, false);
             }
-            
-            // Habilitar botón nuevamente
-            tomarFotoButton.setEnabled(true);
-        }, 2000);
+        }
     }
 
     private void mostrarEstadoImagen(int textoResId, int colorResId, boolean mostrarProgress) {

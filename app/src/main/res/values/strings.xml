@@ -78,5 +78,6 @@
     <string name="imagen_no_cargada">La imagen no se cargo correctamente intentelo nuevamente</string>
     <string name="cargando_imagen">Cargando imagen...</string>
     <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
+    <string name="guardar">Guardar</string>
 
 </resources>
