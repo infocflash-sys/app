@@ -142,8 +142,9 @@ public class TomarFotografiaActivity extends AppCompatActivity {
         capturedImage.setVisibility(View.VISIBLE);
         capturedImage.setImageURI(uri);
         botonGuardar.setEnabled(true);
+        botonGuardar.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.login_button_orange));
         captureButton.setText("");
-        captureButton.setIcon(ContextCompat.getDrawable(this, android.R.drawable.ic_menu_revert));
+        captureButton.setIcon(ContextCompat.getDrawable(this, R.drawable.ic_undo));
         captureButton.setOnClickListener(v -> retake());
     }
 
@@ -152,6 +153,7 @@ public class TomarFotografiaActivity extends AppCompatActivity {
         capturedImage.setVisibility(View.GONE);
         previewView.setVisibility(View.VISIBLE);
         botonGuardar.setEnabled(false);
+        botonGuardar.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
         captureButton.setIcon(ContextCompat.getDrawable(this, R.drawable.icono_foto));
         captureButton.setOnClickListener(v -> takePhoto());
     }
