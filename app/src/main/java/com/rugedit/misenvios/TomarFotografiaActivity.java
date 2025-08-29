@@ -3,6 +3,8 @@ package com.rugedit.misenvios;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -51,6 +53,12 @@ public class TomarFotografiaActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Restringir orientación solo para dispositivos móviles (no tablets)
+        if (isMobileDevice()) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
+        
         setContentView(R.layout.activity_tomar_fotografia);
 
         previewView = findViewById(R.id.preview_view);
@@ -63,6 +71,8 @@ public class TomarFotografiaActivity extends AppCompatActivity {
         EdgeToEdgeHelper.setupCompleteEdgeToEdge(this, findViewById(android.R.id.content));
 
         botonGuardar.setEnabled(false);
+        botonGuardar.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
+
 
         botonRegresar.setOnClickListener(v -> {
             setResult(RESULT_CANCELED);
@@ -156,6 +166,20 @@ public class TomarFotografiaActivity extends AppCompatActivity {
         botonGuardar.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
         captureButton.setIcon(ContextCompat.getDrawable(this, R.drawable.icono_foto));
         captureButton.setOnClickListener(v -> takePhoto());
+    }
+
+    /**
+     * Determina si el dispositivo es móvil basándose en el tamaño de pantalla
+     * @return true si es dispositivo móvil, false si es tablet
+     */
+    private boolean isMobileDevice() {
+        Configuration configuration = getResources().getConfiguration();
+        int screenLayout = configuration.screenLayout & Configuration.SCREENLAYOUT_SIZE_MASK;
+        
+        // SCREENLAYOUT_SIZE_SMALL, SCREENLAYOUT_SIZE_NORMAL = móvil
+        // SCREENLAYOUT_SIZE_LARGE, SCREENLAYOUT_SIZE_XLARGE = tablet
+        return screenLayout == Configuration.SCREENLAYOUT_SIZE_SMALL || 
+               screenLayout == Configuration.SCREENLAYOUT_SIZE_NORMAL;
     }
 }
 
