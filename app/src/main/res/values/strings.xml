@@ -79,5 +79,6 @@
     <string name="cargando_imagen">Cargando imagen...</string>
     <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
     <string name="guardar">Guardar</string>
+    <string name="imagen_capturada">Imagen capturada por la cámara</string>
 
 </resources>

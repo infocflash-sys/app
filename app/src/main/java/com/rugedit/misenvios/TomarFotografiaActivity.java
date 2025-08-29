@@ -59,9 +59,8 @@ public class TomarFotografiaActivity extends AppCompatActivity {
         botonRegresar = findViewById(R.id.boton_regresar);
         botonGuardar = findViewById(R.id.boton_guardar);
 
-        // Aplicar edge-to-edge y manejar insets en la barra inferior
-        View bottomBar = findViewById(R.id.bottom_bar);
-        EdgeToEdgeHelper.setupCompleteEdgeToEdge(this, bottomBar);
+        // Configurar edge-to-edge completo para toda la activity (como en las otras)
+        EdgeToEdgeHelper.setupCompleteEdgeToEdge(this, findViewById(android.R.id.content));
 
         botonGuardar.setEnabled(false);
 
@@ -153,7 +152,7 @@ public class TomarFotografiaActivity extends AppCompatActivity {
         capturedImage.setVisibility(View.GONE);
         previewView.setVisibility(View.VISIBLE);
         botonGuardar.setEnabled(false);
-        captureButton.setIcon(ContextCompat.getDrawable(this, android.R.drawable.ic_menu_camera));
+        captureButton.setIcon(ContextCompat.getDrawable(this, R.drawable.icono_foto));
         captureButton.setOnClickListener(v -> takePhoto());
     }
 }

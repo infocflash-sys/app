@@ -9,10 +9,11 @@
         android:id="@+id/preview_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fitsSystemWindows="false"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/bottom_bar" />
+        app:layout_constraintBottom_toTopOf="@id/bottom_bar"/>
 
     <ImageView
         android:id="@+id/captured_image"
@@ -20,10 +21,12 @@
         android:layout_height="0dp"
         android:scaleType="centerCrop"
         android:visibility="gone"
+        android:fitsSystemWindows="false"
+        android:contentDescription="@string/imagen_capturada"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/bottom_bar" />
+        app:layout_constraintBottom_toTopOf="@id/bottom_bar"/>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/capture_button"
@@ -31,14 +34,14 @@
         android:layout_width="64dp"
         android:layout_height="64dp"
         android:layout_margin="16dp"
-        android:backgroundTint="@color/login_button_orange"
+        android:backgroundTint="@color/flash_blue"
         android:text=""
         app:cornerRadius="32dp"
-        app:icon="@android:drawable/ic_menu_camera"
+        app:icon="@drawable/icono_foto"
         app:iconTint="@color/white"
         app:layout_constraintBottom_toTopOf="@id/bottom_bar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"/>
 
     <LinearLayout
         android:id="@+id/bottom_bar"
@@ -49,9 +52,13 @@
         android:paddingEnd="16dp"
         android:paddingTop="8dp"
         android:paddingBottom="16dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_max="400dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/boton_regresar"
@@ -61,7 +68,7 @@
             android:layout_weight="1"
             android:text="@string/volver"
             android:textColor="@color/button_text_color_selector"
-            android:backgroundTint="@color/pendiente" />
+            android:backgroundTint="@color/login_button_orange" />
 
         <View
             android:layout_width="16dp"
