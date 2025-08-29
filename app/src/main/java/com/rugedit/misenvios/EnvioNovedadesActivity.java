@@ -9,6 +9,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -39,6 +40,7 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     private TextInputEditText fechaNacimientoInput;
     private MaterialButton tomarFotoButton;
     private TextView imagenStatus;
+    private ProgressBar imagenProgress;
     private MaterialButton enviarButton;
     
     // Data
@@ -88,6 +90,7 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         fechaNacimientoInput = findViewById(R.id.fecha_nacimiento_input);
         tomarFotoButton = findViewById(R.id.tomar_foto_button);
         imagenStatus = findViewById(R.id.imagen_status);
+        imagenProgress = findViewById(R.id.imagen_progress);
         enviarButton = findViewById(R.id.enviar_button);
     }
 
@@ -230,8 +233,8 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         // Deshabilitar botón durante la carga
         tomarFotoButton.setEnabled(false);
         
-        // Mostrar loading
-        mostrarEstadoImagen(R.string.cargando_imagen, R.color.login_button_orange);
+        // Mostrar loading con ProgressBar
+        mostrarEstadoImagen(R.string.cargando_imagen, R.color.login_button_orange, true);
         
         // Simular toma de fotografía
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -240,10 +243,10 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
             
             if (exito) {
                 imagenCargada = true;
-                mostrarEstadoImagen(R.string.imagen_cargada_correctamente, R.color.recorrido_aceptado);
+                mostrarEstadoImagen(R.string.imagen_cargada_correctamente, R.color.recorrido_aceptado, false);
             } else {
                 imagenCargada = false;
-                mostrarEstadoImagen(R.string.imagen_no_cargada, R.color.error_red);
+                mostrarEstadoImagen(R.string.imagen_no_cargada, R.color.error_red, false);
             }
             
             // Habilitar botón nuevamente
@@ -251,10 +254,16 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         }, 2000);
     }
 
-    private void mostrarEstadoImagen(int textoResId, int colorResId) {
+    private void mostrarEstadoImagen(int textoResId, int colorResId, boolean mostrarProgress) {
         imagenStatus.setText(textoResId);
         imagenStatus.setTextColor(ContextCompat.getColor(this, colorResId));
         imagenStatus.setVisibility(View.VISIBLE);
+        
+        if (mostrarProgress) {
+            imagenProgress.setVisibility(View.VISIBLE);
+        } else {
+            imagenProgress.setVisibility(View.GONE);
+        }
     }
 
     private void enviarNovedad() {
