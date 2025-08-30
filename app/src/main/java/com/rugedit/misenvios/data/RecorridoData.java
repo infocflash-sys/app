@@ -69,87 +69,87 @@ public class RecorridoData {
     }
     
     private void generarDatosRecorrido451223() {
-        piezas.add(new PiezaItem("147698625", "CANTO LUCAS FRANCI", "B250 VIVIENDAS MZA L 400", "EL CHAÑAR", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("20952", "Pieza 2", "Piedras 1284", "bernabe araos 456", "San miguel de tucuman",ESTADO_2));
-        piezas.add(new PiezaItem("147698626", "GONZALEZ MARIA", "RIVADAVIA 1234", "CORDOBA", "cordoba",ESTADO_3));
-        piezas.add(new PiezaItem("147698627", "LOPEZ JUAN", "MITRE 567", "BUENOS AIRES", "SAN MIGUEL DE TUCUMAN",ESTADO_4));
-        piezas.add(new PiezaItem("147698628", "RODRIGUEZ ANA", "SAN MARTIN 890", "MENDOZA", "SAN MIGUEL DE TUCUMAN",ESTADO_5));
+        piezas.add(new PiezaItem(1, "78451-001", "gomez", "mendoza 3445", "tafi viejo", ESTADO_1));
+        piezas.add(new PiezaItem(2, "78451-002", "rodriguez", "san martin 1234", "tafi viejo", ESTADO_2));
+        piezas.add(new PiezaItem(1, "78451-003", "lopez", "belgrano 567", "tafi viejo", ESTADO_3));
+        piezas.add(new PiezaItem(3, "78451-004", "martinez", "mitre 890", "tafi viejo", ESTADO_4));
+        piezas.add(new PiezaItem(2, "78451-005", "fernandez", "rivadavia 234", "tafi viejo", ESTADO_5));
     }
     
     private void generarDatosRecorrido854123() {
-        piezas.add(new PiezaItem("854123-001", "MARTINEZ CARLOS", "BELGRANO 234", "ROSARIO", "SAN MIGUEL DE TUCUMAN",ESTADO_1));
-        piezas.add(new PiezaItem("854123-002", "FERNANDEZ LUCIA", "SARMIENTO 456", "LA PLATA", "SAN MIGUEL DE TUCUMAN",ESTADO_2));
-        piezas.add(new PiezaItem("854123-003", "GARCIA PEDRO", "URQUIZA 789", "TUCUMAN", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("854123-004", "TORRES SOFIA", "MORENO 321", "SALTA", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
-        piezas.add(new PiezaItem("854123-005", "RAMIREZ DIEGO", "LOPEZ 654", "JUJUY", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("854123-006", "SILVA CAMILA", "PEREZ 987", "SANTIAGO DEL ESTERO", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
+        piezas.add(new PiezaItem(1, "854123-001", "martinez", "belgrano 234", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(1, "854123-002", "fernandez", "sarmiento 456", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(2, "854123-003", "garcia", "urquiza 789", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(3, "854123-004", "torres", "moreno 321", "san miguel de tucuman", ESTADO_4));
+        piezas.add(new PiezaItem(2, "854123-005", "ramirez", "lopez 654", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(1, "854123-006", "silva", "perez 987", "san miguel de tucuman", ESTADO_1));
     }
     
     private void generarDatosRecorrido853215() {
-        piezas.add(new PiezaItem("853215-001", "HERRERA MATEO", "GOMEZ 147", "CHACO", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("853215-002", "RUIZ VALENTINA", "DIAZ 258", "FORMOSA", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("853215-003", "CASTRO AGUSTIN", "ROMERO 369", "MISIONES", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
-        piezas.add(new PiezaItem("853215-004", "MORALES FLORENCIA", "TORRES 741", "ENTRE RIOS", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("853215-005", "LOPEZ MIGUEL", "SAN JUAN 123", "SAN JUAN", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
+        piezas.add(new PiezaItem(1, "853215-001", "herrera", "gomez 147", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(2, "853215-002", "ruiz", "diaz 258", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(1, "853215-003", "castro", "romero 369", "san miguel de tucuman", ESTADO_4));
+        piezas.add(new PiezaItem(3, "853215-004", "morales", "torres 741", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(2, "853215-005", "lopez", "san juan 123", "san miguel de tucuman", ESTADO_1));
     }
     
     private void generarDatosRecorrido457869() {
-        piezas.add(new PiezaItem("457869-001", "GONZALEZ ANA", "LA RIOJA 456", "LA RIOJA", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("457869-002", "RODRIGUEZ PABLO", "NEUQUEN 789", "NEUQUEN", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
-        piezas.add(new PiezaItem("457869-003", "MARTINEZ SOFIA", "CHUBUT 321", "CHUBUT", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("457869-004", "FERNANDEZ DIEGO", "SANTA CRUZ 654", "SANTA CRUZ", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
+        piezas.add(new PiezaItem(1, "457869-001", "gonzalez", "la rioja 456", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(2, "457869-002", "rodriguez", "neuquen 789", "san miguel de tucuman", ESTADO_4));
+        piezas.add(new PiezaItem(1, "457869-003", "martinez", "chubut 321", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(3, "457869-004", "fernandez", "santa cruz 654", "san miguel de tucuman", ESTADO_1));
     }
     
     private void generarDatosRecorrido207869() {
-        piezas.add(new PiezaItem("207869-001", "GARCIA LUCIA", "TIERRA DEL FUEGO 987", "TIERRA DEL FUEGO", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("207869-002", "TORRES MATEO", "RIO NEGRO 147", "RIO NEGRO", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("207869-003", "RAMIREZ VALENTINA", "CHACO 258", "CHACO", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
+        piezas.add(new PiezaItem(1, "207869-001", "garcia", "tierra del fuego 987", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(2, "207869-002", "torres", "rio negro 147", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(1, "207869-003", "ramirez", "chaco 258", "san miguel de tucuman", ESTADO_4));
     }
     
     private void generarDatosRecorrido123456() {
-        piezas.add(new PiezaItem("123456-001", "SILVA AGUSTIN", "FORMOSA 369", "FORMOSA", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("123456-002", "HERRERA FLORENCIA", "MISIONES 741", "MISIONES", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("123456-003", "RUIZ MIGUEL", "ENTRE RIOS 123", "ENTRE RIOS", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("123456-004", "CASTRO ANA", "SANTA FE 456", "SANTA FE", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("123456-005", "MORALES PABLO", "CORDOBA 789", "CORDOBA", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
-        piezas.add(new PiezaItem("123456-006", "LOPEZ SOFIA", "BUENOS AIRES 321", "BUENOS AIRES", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
+        piezas.add(new PiezaItem(1, "123456-001", "silva", "formosa 369", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(2, "123456-002", "herrera", "misiones 741", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(1, "123456-003", "ruiz", "entre rios 123", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(3, "123456-004", "castro", "santa fe 456", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(2, "123456-005", "morales", "cordoba 789", "san miguel de tucuman", ESTADO_4));
+        piezas.add(new PiezaItem(1, "123456-006", "lopez", "buenos aires 321", "san miguel de tucuman", ESTADO_5));
     }
     
     private void generarDatosRecorrido789012() {
-        piezas.add(new PiezaItem("789012-001", "GONZALEZ DIEGO", "MENDOZA 654", "MENDOZA", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("789012-002", "RODRIGUEZ LUCIA", "SAN JUAN 987", "SAN JUAN", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("789012-003", "MARTINEZ MATEO", "LA RIOJA 147", "LA RIOJA", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("789012-004", "FERNANDEZ VALENTINA", "CATAMARCA 258", "CATAMARCA", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
+        piezas.add(new PiezaItem(1, "789012-001", "gonzalez", "mendoza 654", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(2, "789012-002", "rodriguez", "san juan 987", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(1, "789012-003", "martinez", "la rioja 147", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(3, "789012-004", "fernandez", "catamarca 258", "san miguel de tucuman", ESTADO_4));
     }
     
     private void generarDatosRecorrido345678() {
-        piezas.add(new PiezaItem("345678-001", "GARCIA AGUSTIN", "TUCUMAN 369", "TUCUMAN", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("345678-002", "TORRES FLORENCIA", "SALTA 741", "SALTA", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("345678-003", "RAMIREZ MIGUEL", "JUJUY 123", "JUJUY", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("345678-004", "SILVA ANA", "SANTIAGO DEL ESTERO 456", "SANTIAGO DEL ESTERO", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("345678-005", "HERRERA PABLO", "CHACO 789", "CHACO", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
+        piezas.add(new PiezaItem(1, "345678-001", "garcia", "tucuman 369", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(2, "345678-002", "torres", "salta 741", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(1, "345678-003", "ramirez", "jujuy 123", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(3, "345678-004", "silva", "santiago del estero 456", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(2, "345678-005", "herrera", "chaco 789", "san miguel de tucuman", ESTADO_4));
     }
     
     private void generarDatosRecorrido901234() {
-        piezas.add(new PiezaItem("901234-001", "RUIZ SOFIA JULIETA MARIA TERESA DE CALCUTA TERCERA DE FERNANDEZ", "FORMOSA 321", "FORMOSA", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("901234-002", "CASTRO DIEGO", "MISIONES 654", "MISIONES", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("901234-003", "MORALES LUCIA", "ENTRE RIOS 987", "ENTRE RIOS", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("901234-004", "LOPEZ MATEO", "SANTA FE 147", "SANTA FE", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
+        piezas.add(new PiezaItem(1, "901234-001", "ruiz", "formosa 321", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(2, "901234-002", "castro", "misiones 654", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(1, "901234-003", "morales", "entre rios 987", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(3, "901234-004", "lopez", "santa fe 147", "san miguel de tucuman", ESTADO_3));
     }
     
     private void generarDatosRecorrido567890() {
-        piezas.add(new PiezaItem("567890-001", "GONZALEZ VALENTINA", "CORDOBA 258", "CORDOBA", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
-        piezas.add(new PiezaItem("567890-002", "RODRIGUEZ AGUSTIN", "BUENOS AIRES 369", "BUENOS AIRES", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
-        piezas.add(new PiezaItem("567890-003", "MARTINEZ FLORENCIA", "MENDOZA 741", "MENDOZA", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("567890-004", "FERNANDEZ MIGUEL", "SAN JUAN 123", "SAN JUAN", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
-        piezas.add(new PiezaItem("567890-005", "GARCIA ANA", "LA RIOJA 456", "LA RIOJA", "SAN MIGUEL DE TUCUMAN", ESTADO_3));
-        piezas.add(new PiezaItem("567890-006", "TORRES PABLO", "CATAMARCA 789", "CATAMARCA", "SAN MIGUEL DE TUCUMAN", ESTADO_4));
-        piezas.add(new PiezaItem("567890-007", "RAMIREZ SOFIA", "TUCUMAN 321", "TUCUMAN", "SAN MIGUEL DE TUCUMAN", ESTADO_5));
+        piezas.add(new PiezaItem(1, "567890-001", "gonzalez", "cordoba 258", "san miguel de tucuman", ESTADO_4));
+        piezas.add(new PiezaItem(2, "567890-002", "rodriguez", "buenos aires 369", "san miguel de tucuman", ESTADO_5));
+        piezas.add(new PiezaItem(1, "567890-003", "martinez", "mendoza 741", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(3, "567890-004", "fernandez", "san juan 123", "san miguel de tucuman", ESTADO_2));
+        piezas.add(new PiezaItem(2, "567890-005", "garcia", "la rioja 456", "san miguel de tucuman", ESTADO_3));
+        piezas.add(new PiezaItem(1, "567890-006", "torres", "catamarca 789", "san miguel de tucuman", ESTADO_4));
+        piezas.add(new PiezaItem(2, "567890-007", "ramirez", "tucuman 321", "san miguel de tucuman", ESTADO_5));
     }
     
     private void generarDatosRecorridoDefault() {
-        piezas.add(new PiezaItem("DEFAULT-001", "USUARIO DEFAULT", "DIRECCION DEFAULT", "CIUDAD DEFAULT", "SAN MIGUEL DE TUCUMAN", ESTADO_1));
-        piezas.add(new PiezaItem("DEFAULT-002", "USUARIO DEFAULT 2", "DIRECCION DEFAULT 2", "CIUDAD DEFAULT 2", "SAN MIGUEL DE TUCUMAN", ESTADO_2));
+        piezas.add(new PiezaItem(1, "DEFAULT-001", "usuario default", "direccion default", "san miguel de tucuman", ESTADO_1));
+        piezas.add(new PiezaItem(2, "DEFAULT-002", "usuario default 2", "direccion default 2", "san miguel de tucuman", ESTADO_2));
     }
     
     public List<PiezaItem> getPiezas() {
@@ -167,8 +167,7 @@ public class RecorridoData {
         for (PiezaItem pieza : piezas) {
             if (pieza.getNumeroPieza().toLowerCase().contains(searchQuery) ||
                 pieza.getDestinatario().toLowerCase().contains(searchQuery) ||
-                pieza.getOrigen().toLowerCase().contains(searchQuery) ||
-                pieza.getDestino().toLowerCase().contains(searchQuery) ||
+                pieza.getDomicilio().toLowerCase().contains(searchQuery) ||
                 pieza.getLocalidad().toLowerCase().contains(searchQuery)) {
                 resultados.add(pieza);
             }
@@ -181,30 +180,24 @@ public class RecorridoData {
      * Clase interna para representar un item de pieza
      */
     public static class PiezaItem {
+        private int numeroSecuencial;
         private String numeroPieza;
         private String destinatario;
-        private String origen;
-        private String destino;
+        private String domicilio;
         private String localidad;
         private int estado;
         
-        public PiezaItem(String numeroPieza, String destinatario, String origen, String destino, String localidad, int estado) {
+        public PiezaItem(int numeroSecuencial, String numeroPieza, String destinatario, String domicilio, String localidad, int estado) {
+            this.numeroSecuencial = numeroSecuencial;
             this.numeroPieza = numeroPieza;
             this.destinatario = destinatario;
-            this.origen = origen;
-            this.destino = destino;
+            this.domicilio = domicilio;
             this.localidad = localidad;
             this.estado = estado;
         }
         
-        // Constructor alternativo para piezas con solo 4 campos
-        public PiezaItem(String numeroPieza, String destinatario, String origen, String destino, int estado) {
-            this.numeroPieza = numeroPieza;
-            this.destinatario = destinatario;
-            this.origen = origen;
-            this.destino = destino;
-            this.localidad = "";
-            this.estado = estado;
+        public int getNumeroSecuencial() {
+            return numeroSecuencial;
         }
         
         public String getNumeroPieza() {
@@ -215,12 +208,8 @@ public class RecorridoData {
             return destinatario;
         }
         
-        public String getOrigen() {
-            return origen;
-        }
-        
-        public String getDestino() {
-            return destino;
+        public String getDomicilio() {
+            return domicilio;
         }
         
         public String getLocalidad() {

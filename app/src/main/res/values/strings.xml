@@ -61,8 +61,7 @@
     <string name="buscar_hint">Buscar...</string>
     <string name="label_pieza">Pieza: %1$s</string>
     <string name="label_destinatario">Destinatario: %1$s</string>
-    <string name="label_origen">Origen: %1$s</string>
-    <string name="label_destino">Destino: %1$s</string>
+    <string name="label_domicilio">Domicilio: %1$s</string>
     <string name="label_localidad">Localidad: %1$s</string>
 
     <!-- envio de novedades Activity -->

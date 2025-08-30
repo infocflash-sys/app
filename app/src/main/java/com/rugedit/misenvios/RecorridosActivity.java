@@ -215,25 +215,21 @@ public class RecorridosActivity extends AppCompatActivity {
     private View createPiezaView(RecorridoData.PiezaItem pieza, int numero) {
         View view = LayoutInflater.from(this).inflate(R.layout.item_pieza, null);
         
-        // Configurar número de pieza
+        // Configurar número de pieza con numeración secuencial
         TextView numeroView = view.findViewById(R.id.pieza_numero);
         String piezaValor = pieza.getNumeroPieza();
-        numeroView.setText(getString(R.string.label_pieza, piezaValor));
+        int numeroSecuencial = pieza.getNumeroSecuencial();
+        numeroView.setText(numeroSecuencial + ") " + getString(R.string.label_pieza, piezaValor));
         
         // Configurar destinatario
         TextView destinatarioView = view.findViewById(R.id.pieza_destinatario);
         String destinatarioValor = pieza.getDestinatario();
         destinatarioView.setText(getString(R.string.label_destinatario, destinatarioValor));
         
-        // Configurar origen
-        TextView origenView = view.findViewById(R.id.pieza_origen);
-        String origenValor = pieza.getOrigen();
-        origenView.setText(getString(R.string.label_origen, origenValor));
-        
-        // Configurar destino
-        TextView destinoView = view.findViewById(R.id.pieza_destino);
-        String destinoValor = pieza.getDestino();
-        destinoView.setText(getString(R.string.label_destino, destinoValor));
+        // Configurar domicilio
+        TextView domicilioView = view.findViewById(R.id.pieza_domicilio);
+        String domicilioValor = pieza.getDomicilio();
+        domicilioView.setText(getString(R.string.label_domicilio, domicilioValor));
         
         // Configurar localidad
         TextView localidadView = view.findViewById(R.id.pieza_localidad);
