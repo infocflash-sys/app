@@ -18,6 +18,7 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.rugedit.misenvios.data.TestLoginData;
+import com.rugedit.misenvios.utils.CompanyUIHelper;
 
 public class MapaActivity extends AppCompatActivity implements OnMapReadyCallback {
 
@@ -70,32 +71,9 @@ public class MapaActivity extends AppCompatActivity implements OnMapReadyCallbac
         }
     }
 
-    private void configureUIForCompany() {
-        if (TestLoginData.COMPANY_FLASH.equals(selectedCompany)) {
-            // Configurar para FLASH
-            configureForFlash();
-        } else if (TestLoginData.COMPANY_MISENVIOS.equals(selectedCompany)) {
-            // Configurar para MIS ENVIOS
-            configureForMisenvios();
-        }
-    }
-
-    private void configureForFlash() {
-        // Logo FLASH
-        companyLogo.setImageResource(R.drawable.flash_logo_blanco);
-
-        // Configurar header con fondo azul
+        private void configureUIForCompany() {
         View headerContainer = findViewById(R.id.header_container);
-        headerContainer.setBackground(ContextCompat.getDrawable(this, R.drawable.header_background_flash));
-    }
-
-    private void configureForMisenvios() {
-        // Logo MIS ENVIOS
-        companyLogo.setImageResource(R.drawable.misenvios_logo_blanco);
-
-        // Configurar header con fondo verde
-        View headerContainer = findViewById(R.id.header_container);
-        headerContainer.setBackground(ContextCompat.getDrawable(this, R.drawable.header_background_misenvios));
+        CompanyUIHelper.configureCompanyUI(this, selectedCompany, companyLogo, headerContainer);
     }
 
     @Override

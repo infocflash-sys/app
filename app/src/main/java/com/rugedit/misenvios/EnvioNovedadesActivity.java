@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.rugedit.misenvios.data.TestLoginData;
+import com.rugedit.misenvios.utils.CompanyUIHelper;
 
 import java.util.Arrays;
 import java.util.List;
@@ -101,31 +102,8 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     }
 
     private void configureUIForCompany() {
-        if (TestLoginData.COMPANY_FLASH.equals(selectedCompany)) {
-            // Configurar para FLASH
-            configureForFlash();
-        } else if (TestLoginData.COMPANY_MISENVIOS.equals(selectedCompany)) {
-            // Configurar para MIS ENVIOS
-            configureForMisenvios();
-        }
-    }
-
-    private void configureForFlash() {
-        // Logo FLASH
-        companyLogo.setImageResource(R.drawable.flash_logo_blanco);
-        
-        // Configurar header con fondo azul
         View headerContainer = findViewById(R.id.header_container);
-        headerContainer.setBackground(ContextCompat.getDrawable(this, R.drawable.header_background_flash));
-    }
-
-    private void configureForMisenvios() {
-        // Logo MIS ENVIOS
-        companyLogo.setImageResource(R.drawable.misenvios_logo_blanco);
-        
-        // Configurar header con fondo verde
-        View headerContainer = findViewById(R.id.header_container);
-        headerContainer.setBackground(ContextCompat.getDrawable(this, R.drawable.header_background_misenvios));
+        CompanyUIHelper.configureCompanyUI(this, selectedCompany, companyLogo, headerContainer);
     }
 
     private void setupDropdowns() {

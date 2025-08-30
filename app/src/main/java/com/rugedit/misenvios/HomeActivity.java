@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.button.MaterialButton;
 import com.rugedit.misenvios.data.HomeData;
 import com.rugedit.misenvios.data.TestLoginData;
+import com.rugedit.misenvios.utils.CompanyUIHelper;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -70,37 +71,15 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void configureUIForCompany() {
+        View headerContainer = findViewById(R.id.header_container);
+        CompanyUIHelper.configureCompanyUI(this, homeData.getSelectedCompany(), companyLogo, headerContainer);
+        
+        // Configurar botón del menú principal según la empresa
         if (homeData.isFlashCompany()) {
-            // Configurar para FLASH
-            configureForFlash();
+            menuPrincipalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.flash_blue));
         } else if (homeData.isMisenviosCompany()) {
-            // Configurar para MIS ENVIOS
-            configureForMisenvios();
+            menuPrincipalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.misenvios_green));
         }
-    }
-
-    private void configureForFlash() {
-        // Logo FLASH
-        companyLogo.setImageResource(R.drawable.flash_logo_blanco);
-        
-        // Configurar header con fondo azul
-        View headerContainer = findViewById(R.id.header_container);
-        headerContainer.setBackground(ContextCompat.getDrawable(this, R.drawable.header_background_flash));
-        
-        // Configurar botón del menú principal
-        menuPrincipalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.flash_blue));
-    }
-
-    private void configureForMisenvios() {
-        // Logo MIS ENVIOS
-        companyLogo.setImageResource(R.drawable.misenvios_logo_blanco);
-        
-        // Configurar header con fondo verde
-        View headerContainer = findViewById(R.id.header_container);
-        headerContainer.setBackground(ContextCompat.getDrawable(this, R.drawable.header_background_misenvios));
-        
-        // Configurar botón del menú principal
-        menuPrincipalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.misenvios_green));
     }
 
     private void setupListeners() {
