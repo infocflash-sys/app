@@ -54,10 +54,11 @@
 
         <!-- Título centrado -->
         <TextView
+            android:id="@+id/title_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/recorridos"
+            android:text="@string/mapa"
             android:textColor="@color/text_primary_light"
             android:textSize="20sp"
             android:textStyle="bold"
