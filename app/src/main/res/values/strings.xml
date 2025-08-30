@@ -80,5 +80,11 @@
     <string name="descripcion_icono_buscar">Buscar en la lista de recorridos</string>
     <string name="guardar">Guardar</string>
     <string name="imagen_capturada">Imagen capturada por la cámara</string>
+    <string name="informacion_estados">Información de estados</string>
+    <string name="estado_1_descripcion">Pendiente de entrega</string>
+    <string name="estado_2_descripcion">En tránsito</string>
+    <string name="estado_3_descripcion">Entregado</string>
+    <string name="estado_4_descripcion">Devuelto</string>
+    <string name="estado_5_descripcion">Con novedad</string>
 
 </resources>

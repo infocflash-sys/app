@@ -84,7 +84,7 @@
             android:orientation="horizontal"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/nav_container"
@@ -115,19 +115,35 @@
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
+        <!-- Icono de información -->
+        <ImageView
+            android:id="@+id/info_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:src="@drawable/ic_info"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="4dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/informacion_estados"
+            app:layout_constraintTop_toBottomOf="@id/search_container"
+            app:layout_constraintEnd_toEndOf="@id/search_container"
+            app:tint="@color/text_primary_light" />
+
+
         <!-- Lista de piezas con scroll independiente -->
         <FrameLayout
-            android:id="@+id/lista_piezas_frame"
+            android:id="@+id/lista_piezas_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:minHeight="250dp"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="32dp"
+            android:layout_marginBottom="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/search_container"
+            app:layout_constraintTop_toBottomOf="@id/info_button"
             app:layout_constraintBottom_toTopOf="@id/contenedor_botones_mapa_actualizar"
             app:layout_constraintVertical_chainStyle="packed"
             app:layout_constraintVertical_bias="0.0"

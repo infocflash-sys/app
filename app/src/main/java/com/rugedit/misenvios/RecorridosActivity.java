@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.appcompat.app.AlertDialog;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -155,6 +156,10 @@ public class RecorridosActivity extends AppCompatActivity {
             intent.putExtra("selectedRecorrido", selectedRecorrido);
             startActivity(intent);
         });
+
+        // Botón de información
+        ImageView infoButton = findViewById(R.id.info_button);
+        infoButton.setOnClickListener(v -> mostrarDialogoEstados());
     }
 
     private void realizarBusqueda(String query) {
@@ -286,5 +291,14 @@ public class RecorridosActivity extends AppCompatActivity {
         loadingContainer.animate().alpha(0f).setDuration(300).withEndAction(() -> {
             loadingContainer.setVisibility(View.GONE);
         }).start();
+    }
+
+    private void mostrarDialogoEstados() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_estados_info, null);
+        builder.setView(dialogView);
+        
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 }
