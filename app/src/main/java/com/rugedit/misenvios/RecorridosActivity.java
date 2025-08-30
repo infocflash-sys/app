@@ -150,11 +150,10 @@ public class RecorridosActivity extends AppCompatActivity {
 
         // Botón ver en mapa
         verMapaButton.setOnClickListener(v -> {
-            // TODO: Implementar navegación al mapa
-            // Intent intent = new Intent(this, MapaActivity.class);
-            // intent.putExtra("selectedCompany", selectedCompany);
-            // intent.putExtra("selectedRecorrido", selectedRecorrido);
-            // startActivity(intent);
+            Intent intent = new Intent(this, MapaActivity.class);
+            intent.putExtra("selectedCompany", selectedCompany);
+            intent.putExtra("selectedRecorrido", selectedRecorrido);
+            startActivity(intent);
         });
     }
 

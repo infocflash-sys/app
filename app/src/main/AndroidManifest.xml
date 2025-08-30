@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -13,6 +16,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Misenvios">
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="" />
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -51,10 +59,14 @@
                 android:name=".EnvioNovedadesActivity"
                 android:exported="false"
                 android:theme="@style/Theme.Misenvios" />
-            <activity
-                android:name=".TomarFotografiaActivity"
-                android:exported="false"
-                android:theme="@style/Theme.Misenvios" />
+                    <activity
+            android:name=".TomarFotografiaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Misenvios" />
+        <activity
+            android:name=".MapaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Misenvios" />
         </application>
 
 </manifest>

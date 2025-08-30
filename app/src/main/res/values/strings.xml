@@ -57,6 +57,7 @@
     <string name="localidad">Localidad</string>
     <string name="cargando_piezas">Cargando piezas...</string>
     <string name="ver_en_mapa">Ver en mapa</string>
+    <string name="mapa">Mapa</string>
     <string name="buscar_hint">Buscar...</string>
     <string name="label_pieza">Pieza: %1$s</string>
     <string name="label_destinatario">Destinatario: %1$s</string>
