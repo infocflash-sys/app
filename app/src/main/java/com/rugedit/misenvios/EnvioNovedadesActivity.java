@@ -14,6 +14,9 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -48,6 +51,9 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     private String selectedRecorrido;
     private String selectedPieza;
     private boolean imagenCargada = false;
+    
+    // ActivityResultLauncher para la cámara
+    private ActivityResultLauncher<Intent> cameraLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,6 +78,9 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         
         // Configurar dropdowns
         setupDropdowns();
+        
+        // Configurar ActivityResultLauncher
+        setupActivityResultLauncher();
         
         // Configurar listeners
         setupListeners();
@@ -148,6 +157,21 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         vinculoSpinner.setAdapter(vinculoAdapter);
     }
 
+    private void setupActivityResultLauncher() {
+        cameraLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    imagenCargada = true;
+                    mostrarEstadoImagen(R.string.imagen_cargada_correctamente, R.color.recorrido_aceptado, false);
+                } else {
+                    imagenCargada = false;
+                    mostrarEstadoImagen(R.string.imagen_no_cargada, R.color.error_red, false);
+                }
+            }
+        );
+    }
+
     private void setupListeners() {
         // Botón volver
         backButton.setOnClickListener(v -> {
@@ -211,7 +235,7 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         // Botón tomar fotografía -> abrir activity integrada de cámara
         tomarFotoButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, TomarFotografiaActivity.class);
-            startActivityForResult(intent, 1001);
+            cameraLauncher.launch(intent);
         });
 
         // Botón enviar
@@ -220,19 +244,7 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         });
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 1001) {
-            if (resultCode == RESULT_OK) {
-                imagenCargada = true;
-                mostrarEstadoImagen(R.string.imagen_cargada_correctamente, R.color.recorrido_aceptado, false);
-            } else {
-                imagenCargada = false;
-                mostrarEstadoImagen(R.string.imagen_no_cargada, R.color.error_red, false);
-            }
-        }
-    }
+
 
     private void mostrarEstadoImagen(int textoResId, int colorResId, boolean mostrarProgress) {
         imagenStatus.setText(textoResId);
@@ -288,19 +300,22 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         }
         
         // Validar DNI
-        if (dniInput.getText().toString().trim().isEmpty()) {
+        String dniText = dniInput.getText() != null ? dniInput.getText().toString() : "";
+        if (dniText.trim().isEmpty()) {
             dniInput.setError("Ingrese el DNI");
             valido = false;
         }
         
         // Validar Nombre
-        if (nombreInput.getText().toString().trim().isEmpty()) {
+        String nombreText = nombreInput.getText() != null ? nombreInput.getText().toString() : "";
+        if (nombreText.trim().isEmpty()) {
             nombreInput.setError("Ingrese el nombre");
             valido = false;
         }
         
         // Validar Fecha de Nacimiento
-        if (fechaNacimientoInput.getText().toString().trim().isEmpty()) {
+        String fechaText = fechaNacimientoInput.getText() != null ? fechaNacimientoInput.getText().toString() : "";
+        if (fechaText.trim().isEmpty()) {
             fechaNacimientoInput.setError("Ingrese la fecha de nacimiento");
             valido = false;
         }
