@@ -57,30 +57,4 @@ public class CompanyUIHelper {
             headerContainer.setBackground(ContextCompat.getDrawable(context, R.drawable.header_background_misenvios));
         }
     }
-
-    /**
-     * Configura solo el logo de la empresa (sin header)
-     * 
-     * @param context Contexto de la activity
-     * @param selectedCompany Empresa seleccionada
-     * @param companyLogo ImageView del logo de la empresa
-     */
-    public static void configureCompanyLogo(Context context, String selectedCompany, ImageView companyLogo) {
-        configureCompanyUI(context, selectedCompany, companyLogo, null);
-    }
-
-    /**
-     * Configura solo el header de la empresa (sin logo)
-     * 
-     * @param context Contexto de la activity
-     * @param selectedCompany Empresa seleccionada
-     * @param headerContainer View del contenedor del header
-     */
-    public static void configureCompanyHeader(Context context, String selectedCompany, View headerContainer) {
-        if (TestLoginData.COMPANY_FLASH.equals(selectedCompany)) {
-            headerContainer.setBackground(ContextCompat.getDrawable(context, R.drawable.header_background_flash));
-        } else if (TestLoginData.COMPANY_MISENVIOS.equals(selectedCompany)) {
-            headerContainer.setBackground(ContextCompat.getDrawable(context, R.drawable.header_background_misenvios));
-        }
-    }
 }

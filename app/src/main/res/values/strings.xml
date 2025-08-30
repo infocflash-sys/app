@@ -52,8 +52,7 @@
     <string name="buscar">Buscar</string>
     <string name="pieza">Pieza</string>
     <string name="destinatario">Destinatario</string>
-    <string name="origen">Origen</string>
-    <string name="destino">Destino</string>
+
     <string name="localidad">Localidad</string>
     <string name="cargando_piezas">Cargando piezas...</string>
     <string name="ver_en_mapa">Ver en mapa</string>

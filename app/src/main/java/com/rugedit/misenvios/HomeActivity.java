@@ -142,9 +142,7 @@ public class HomeActivity extends AppCompatActivity {
         reenviarLoadingContainer.animate().alpha(1f).setDuration(200).start();
     }
 
-    private void updateReenviarLoadingText(int messageResId) {
-        reenviarLoadingText.setText(messageResId);
-    }
+
 
     private void hideReenviarLoading() {
         reenviarLoadingContainer.animate().alpha(0f).setDuration(200).withEndAction(() -> {
