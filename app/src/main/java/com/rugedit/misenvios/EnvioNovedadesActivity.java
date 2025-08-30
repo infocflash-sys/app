@@ -75,9 +75,6 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         
         // Configurar listeners
         setupListeners();
-        
-        // Cargar datos de ejemplo
-        loadSampleData();
     }
 
     private void initializeViews() {
@@ -221,13 +218,6 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         enviarButton.setOnClickListener(v -> {
             enviarNovedad();
         });
-    }
-
-    private void loadSampleData() {
-        // Cargar datos de ejemplo
-        dniInput.setText("12.392.232");
-        nombreInput.setText("Juan Pérez de Aguirre");
-        fechaNacimientoInput.setText("");
     }
 
     @Override
