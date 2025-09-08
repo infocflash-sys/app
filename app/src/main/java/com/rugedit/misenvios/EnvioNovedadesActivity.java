@@ -46,46 +46,48 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     private TextView imagenStatus;
     private ProgressBar imagenProgress;
     private MaterialButton enviarButton;
-    
+
     // Data
     private String selectedCompany;
     private String selectedRecorrido;
     private String selectedPieza;
     private boolean imagenCargada = false;
-    
+    private List<String> vinculos;
+
+
     // ActivityResultLauncher para la cámara
     private ActivityResultLauncher<Intent> cameraLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
+
         // Configurar edge-to-edge usando la clase utilitaria
         EdgeToEdgeHelper.setupCompleteEdgeToEdge(this, findViewById(android.R.id.content));
-        
+
         setContentView(R.layout.activity_envio_novedades);
-        
+
         // Obtener datos de la actividad anterior
         Intent intent = getIntent();
         selectedCompany = intent.getStringExtra("selectedCompany");
         selectedRecorrido = intent.getStringExtra("selectedRecorrido");
         selectedPieza = intent.getStringExtra("selectedPieza");
-        
+
         // Inicializar vistas
         initializeViews();
-        
+
         // Configurar UI según la empresa
         configureUIForCompany();
-        
+
         // Configurar dropdowns
         setupDropdowns();
-        
+
         // Configurar ActivityResultLauncher
         setupActivityResultLauncher();
-        
+
         // Configurar listeners
         setupListeners();
-        
+
         // Establecer estado inicial de los campos
         updateFieldStates();
     }
@@ -111,40 +113,45 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     private void setupDropdowns() {
         // Configurar spinner de Estado
         List<String> estados = Arrays.asList(
-            "Estado",
-            "Pendiente de entrega",
-            "No se encuentra en domicilio",
-            "Rechaza el envío",
-            "Domicilio incorrecto",
-            "Fallecimiento del destinatario",
-            "Enviado",
-            "Otro"
+                "Estado",
+                "Pendiente de entrega",
+                "No se encuentra en domicilio",
+                "Rechaza el envío",
+                "Domicilio incorrecto",
+                "Fallecimiento del destinatario",
+                "Enviado",
+                "Otro"
         );
         ArrayAdapter<String> estadoAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, estados);
         estadoAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         estadoSpinner.setAdapter(estadoAdapter);
 
         // Configurar AutoCompleteTextView de Vínculo
-        List<String> vinculos = Arrays.asList(
-            "Familiar directo",
-            "Vecino",
-            "Portero",
-            "Administrador",
-            "Otro"
+        vinculos = Arrays.asList(
+                "Familiar directo",
+                "Vecino",
+                "Portero",
+                "Administrador",
+                "Otro"
         );
         ArrayAdapter<String> vinculoAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, vinculos);
         vinculoAutoComplete.setAdapter(vinculoAdapter);
-        vinculoAutoComplete.setThreshold(0); // Mostrar todas las opciones al tocar el campo
-        
+        vinculoAutoComplete.setThreshold(1); // Mostrar todas las opciones al tocar el campo
+
         // Mostrar dropdown al tocar el campo
         vinculoAutoComplete.setOnClickListener(v -> {
             vinculoAutoComplete.showDropDown();
         });
-        
+
         // Mostrar dropdown al obtener foco
         vinculoAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
                 vinculoAutoComplete.showDropDown();
+            }else {
+                String enteredText = vinculoAutoComplete.getText().toString();
+                if (!vinculos.contains(enteredText)) {
+                    vinculoAutoComplete.setText("");
+                }
             }
         });
     }
@@ -233,12 +240,19 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         dniInput.setEnabled(isEnviado);
         nombreInput.setEnabled(isEnviado);
         tomarFotoButton.setEnabled(isEnviado);
-        
+
         // Cambiar colores según el estado
         int textColor = isEnviado ? ContextCompat.getColor(this, R.color.text_primary_light) : ContextCompat.getColor(this, R.color.button_disabled_gray);
         vinculoAutoComplete.setTextColor(textColor);
         dniInput.setTextColor(textColor);
         nombreInput.setTextColor(textColor);
+
+        // Cambiar color del botón de tomar fotografía
+        if (isEnviado) {
+            tomarFotoButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.flash_blue));
+        } else {
+            tomarFotoButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_disabled_gray));
+        }
         
         // Limpiar campos si no es estado "Enviado"
         if (!isEnviado) {
@@ -302,8 +316,8 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         if (isEnviado) {
             // Validar Vínculo
             String vinculoText = vinculoAutoComplete.getText() != null ? vinculoAutoComplete.getText().toString() : "";
-            if (vinculoText.trim().isEmpty()) {
-                vinculoAutoComplete.setError("Seleccione un vínculo");
+            if (vinculoText.trim().isEmpty() || !vinculos.contains(vinculoText)) {
+                vinculoAutoComplete.setError("Seleccione un vínculo válido");
                 valido = false;
             }
             
