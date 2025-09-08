@@ -31,6 +31,7 @@ import com.rugedit.misenvios.utils.CompanyUIHelper;
 import java.util.Arrays;
 import java.util.List;
 
+import android.graphics.Rect;
 import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -245,6 +246,21 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         enviarButton.setOnClickListener(v -> {
             enviarNovedad();
         });
+
+        // Listener de foco para autoscroll al mostrar el teclado
+        View.OnFocusChangeListener autoScrollListener = (view, hasFocus) -> {
+            if (hasFocus) {
+                // Pequeño retraso para dar tiempo a que el teclado aparezca y el layout se ajuste
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    Rect rect = new Rect(0, 0, view.getWidth(), view.getHeight());
+                    view.requestRectangleOnScreen(rect, false);
+                }, 200);
+            }
+        };
+
+        vinculoAutoComplete.setOnFocusChangeListener(autoScrollListener);
+        dniInput.setOnFocusChangeListener(autoScrollListener);
+        nombreInput.setOnFocusChangeListener(autoScrollListener);
     }
 
 
