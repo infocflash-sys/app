@@ -23,11 +23,19 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
 import com.rugedit.misenvios.data.TestLoginData;
 import com.rugedit.misenvios.utils.CompanyUIHelper;
 
 import java.util.Arrays;
 import java.util.List;
+
+import androidx.activity.EdgeToEdge;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 
 /**
  * EnvioNovedadesActivity - Pantalla de envío de novedades
@@ -59,11 +67,28 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
-        // Configurar edge-to-edge usando la clase utilitaria
-        EdgeToEdgeHelper.setupCompleteEdgeToEdge(this, findViewById(android.R.id.content));
+
+        // Habilitar EdgeToEdge
+        EdgeToEdge.enable(this);
         
         setContentView(R.layout.activity_envio_novedades);
+
+        // Manejar insets para el teclado y las barras del sistema
+        View mainScrollView = findViewById(R.id.main_scroll_view);
+        ViewCompat.setOnApplyWindowInsetsListener(mainScrollView, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+
+            // Aplicar padding para las barras del sistema y el teclado
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                Math.max(systemBars.bottom, ime.bottom)
+            );
+
+            return WindowInsetsCompat.CONSUMED;
+        });
         
         // Obtener datos de la actividad anterior
         Intent intent = getIntent();
