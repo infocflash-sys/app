@@ -85,6 +85,7 @@
     <string name="estado_3_descripcion">Entregado</string>
     <string name="estado_4_descripcion">Devuelto</string>
     <string name="estado_5_descripcion">Con novedad</string>
+    <string name="estado_6_descripcion">Enviado</string>
     
     <!-- Strings para información de conexión al servidor -->
     <string name="ultima_conexion_coordenadas">Última conexión de coordenadas al servidor:</string>

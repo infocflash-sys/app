@@ -109,7 +109,7 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Spinner Vínculo -->
+            <!-- AutoCompleteTextView Vínculo -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/vinculo_layout"
                 style="@style/Widget.Misenvios.InputField"
@@ -119,12 +119,17 @@
                 android:layout_weight="1"
                 android:hint="@string/vinculo">
 
-                <Spinner
-                    android:id="@+id/vinculo_spinner"
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/vinculo_autocomplete"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@android:drawable/btn_dropdown"
-                    android:spinnerMode="dropdown" />
+                    android:inputType="text"
+                    android:imeOptions="actionNext"
+                    android:nextFocusDown="@id/dni_input"
+                    android:completionThreshold="0"
+                    android:completionHint="Seleccione un vínculo"
+                    android:dropDownHeight="200dp"
+                    android:dropDownWidth="match_parent" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -178,6 +183,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
+                android:imeOptions="actionNext"
+                android:nextFocusDown="@id/nombre_input"
                 android:maxLength="11" />
 
         </com.google.android.material.textfield.TextInputLayout>
@@ -203,35 +210,11 @@
                 style="@style/Widget.Misenvios.TextInputEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPersonName" />
+                android:inputType="textPersonName"
+                android:imeOptions="actionDone" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Campo Fecha de Nacimiento -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/fecha_nacimiento_layout"
-            style="@style/Widget.Misenvios.InputField"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="24dp"
-            android:orientation="vertical"
-            android:hint="@string/fecha_de_nacimiento"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/nombre_layout"
-            app:layout_constraintWidth_max="600dp">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/fecha_nacimiento_input"
-                style="@style/Widget.Misenvios.TextInputEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="date"
-                android:maxLength="10" />
-
-        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Botón Tomar fotografía -->
         <com.google.android.material.button.MaterialButton
@@ -254,7 +237,7 @@
             android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/fecha_nacimiento_layout"
+            app:layout_constraintTop_toBottomOf="@id/nombre_layout"
             app:layout_constraintWidth_max="600dp" />
 
         <!-- Estado de la imagen -->
