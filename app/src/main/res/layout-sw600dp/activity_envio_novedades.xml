@@ -12,6 +12,7 @@
         android:layout_height="wrap_content"
         android:padding="0dp"
         app:layout_constraintWidth_max="600dp">
+
         <!-- Header con logo y colores dinámicos -->
         <LinearLayout
             android:id="@+id/header_container"
@@ -24,14 +25,12 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintWidth_max="600dp">
 
-            <!-- Logo de la empresa -->
             <ImageView
                 android:id="@+id/company_logo"
                 android:layout_width="280dp"
                 android:layout_height="100dp"
                 android:contentDescription="@string/company_logo"
                 android:scaleType="fitCenter" />
-
         </LinearLayout>
 
         <!-- Navegación con título y botón volver -->
@@ -39,15 +38,13 @@
             android:id="@+id/nav_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:gravity="center_vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/header_container"
             app:layout_constraintWidth_max="600dp">
-
-            <!-- Botón volver -->
+            <!-- Contenido del Nav Container sin cambios -->
             <ImageView
                 android:id="@+id/back_button"
                 android:layout_width="48dp"
@@ -58,7 +55,6 @@
                 android:src="@drawable/icono_volver"
                 app:tint="@color/text_primary_light" />
 
-            <!-- Título -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -69,71 +65,34 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- Espacio para mantener el título centrado -->
             <View
                 android:layout_width="48dp"
                 android:layout_height="48dp" />
-
         </LinearLayout>
 
-        <!-- Spinners Estado y Vínculo -->
-        <LinearLayout
-            android:id="@+id/spinners"
+        <!-- Spinners Estado -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/estado_layout"
+            style="@style/Widget.Misenvios.InputField"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="24dp"
-            android:orientation="horizontal"
+            android:hint="@string/estado"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/nav_container"
             app:layout_constraintWidth_max="600dp">
 
-            <!-- Spinner Estado -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/estado_layout"
-                style="@style/Widget.Misenvios.InputField"
-                android:layout_width="0dp"
+            <Spinner
+                android:id="@+id/estado_spinner"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:hint="@string/estado">
-
-                <Spinner
-                    android:id="@+id/estado_spinner"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@android:drawable/btn_dropdown"
-                    android:spinnerMode="dropdown" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- AutoCompleteTextView Vínculo -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/vinculo_layout"
-                style="@style/Widget.Misenvios.InputField"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:hint="@string/vinculo">
-
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/vinculo_autocomplete"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:imeOptions="actionNext"
-                    android:nextFocusDown="@id/dni_input"
-                    android:completionThreshold="0"
-                    android:completionHint="Seleccione un vínculo"
-                    android:dropDownHeight="200dp"
-                    android:dropDownWidth="match_parent" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-        </LinearLayout>
+                android:background="@android:drawable/btn_dropdown"
+                android:spinnerMode="dropdown" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Título Datos de recepción -->
         <LinearLayout
@@ -141,12 +100,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="24dp"
             android:gravity="center_vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spinners"
+            app:layout_constraintTop_toBottomOf="@+id/estado_layout"
             app:layout_constraintWidth_max="600dp">
 
             <TextView
@@ -160,6 +119,36 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- AutoCompleteTextView Vínculo -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/vinculo_layout"
+            style="@style/Widget.Misenvios.InputField"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:hint="@string/vinculo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/datos"
+            app:layout_constraintWidth_max="600dp">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/vinculo_autocomplete"
+                style="@style/Widget.Misenvios.TextInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:completionHint="Seleccione un vínculo"
+                android:completionThreshold="0"
+                android:dropDownWidth="wrap_content"
+                android:dropDownHeight="200dp"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:nextFocusDown="@id/dni_input"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Campo DNI -->
         <com.google.android.material.textfield.TextInputLayout
@@ -168,13 +157,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:layout_marginEnd="24dp"
             android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
             android:hint="@string/dni"
-            android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/datos"
+            app:layout_constraintTop_toBottomOf="@+id/vinculo_layout"
             app:layout_constraintWidth_max="600dp">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -182,11 +170,12 @@
                 style="@style/Widget.Misenvios.TextInputEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="number"
                 android:imeOptions="actionNext"
+                android:inputType="number"
+                android:maxLength="11"
                 android:nextFocusDown="@id/nombre_input"
-                android:maxLength="11" />
-
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Campo Nombre -->
@@ -196,10 +185,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:layout_marginEnd="24dp"
             android:hint="@string/nombre"
-            android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dni_layout"
@@ -210,11 +198,11 @@
                 style="@style/Widget.Misenvios.TextInputEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
                 android:inputType="textPersonName"
-                android:imeOptions="actionDone" />
-
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
-
 
         <!-- Botón Tomar fotografía -->
         <com.google.android.material.button.MaterialButton
@@ -234,7 +222,6 @@
             app:iconGravity="textStart"
             app:iconPadding="8dp"
             app:iconTint="@color/white"
-            android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/nombre_layout"
@@ -261,16 +248,16 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="8dp"
-                android:visibility="gone"
-                android:indeterminateTint="@color/login_button_orange" />
+                android:indeterminateTint="@color/login_button_orange"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/imagen_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textAlignment="center"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:textAlignment="center"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -280,9 +267,10 @@
             style="@style/Widget.Misenvios.Button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="48dp"
             android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
             android:layout_marginEnd="24dp"
+            android:layout_marginBottom="32dp"
             android:backgroundTint="@color/login_button_orange"
             android:text="@string/enviar"
             android:textColor="@color/button_text_color_selector"
@@ -292,13 +280,12 @@
             app:iconGravity="textStart"
             app:iconPadding="8dp"
             app:iconTint="@color/button_text_color_selector"
-            app:layout_constraintVertical_bias="0.7"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/estado_imagen"
-            app:layout_constraintWidth_max="600dp"/>
+            app:layout_constraintVertical_bias="1"
+            app:layout_constraintWidth_max="600dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </ScrollView>

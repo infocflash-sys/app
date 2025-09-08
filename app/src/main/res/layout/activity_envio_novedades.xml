@@ -10,7 +10,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="16dp">
+        android:padding="0dp"
+        app:layout_constraintWidth_max="400dp">
 
         <!-- Header con logo y colores dinámicos -->
         <LinearLayout
@@ -37,9 +38,8 @@
             android:id="@+id/nav_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:gravity="center_vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/header_container"
@@ -71,26 +71,20 @@
         </LinearLayout>
 
         <!-- Spinners Estado -->
-        <LinearLayout
-            android:id="@+id/spinners"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="24dp"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/nav_container"
-            app:layout_constraintWidth_max="400dp">
-
-            <com.google.android.material.textfield.TextInputLayout
+                    <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/estado_layout"
                 style="@style/Widget.Misenvios.InputField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="@string/estado">
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="24dp"
+                android:hint="@string/estado"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/nav_container"
+                app:layout_constraintWidth_max="400dp">
 
                 <Spinner
                     android:id="@+id/estado_spinner"
@@ -99,7 +93,6 @@
                     android:background="@android:drawable/btn_dropdown"
                     android:spinnerMode="dropdown" />
             </com.google.android.material.textfield.TextInputLayout>
-        </LinearLayout>
 
         <!-- Título Datos de recepción -->
         <LinearLayout
@@ -112,7 +105,7 @@
             android:gravity="center_vertical"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spinners"
+            app:layout_constraintTop_toBottomOf="@+id/estado_layout"
             app:layout_constraintWidth_max="400dp">
 
             <TextView
@@ -148,7 +141,7 @@
                 android:layout_height="wrap_content"
                 android:completionHint="Seleccione un vínculo"
                 android:completionThreshold="0"
-                android:dropDownWidth="match_parent"
+                android:dropDownWidth="wrap_content"
                 android:dropDownHeight="200dp"
                 android:imeOptions="actionNext"
                 android:inputType="text"
@@ -221,6 +214,7 @@
             android:layout_marginTop="24dp"
             android:layout_marginEnd="24dp"
             android:backgroundTint="@color/flash_blue"
+            android:text="@string/tomar_fotografia"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -228,7 +222,6 @@
             app:iconGravity="textStart"
             app:iconPadding="8dp"
             app:iconTint="@color/white"
-            android:text="@string/tomar_fotografia"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/nombre_layout"
