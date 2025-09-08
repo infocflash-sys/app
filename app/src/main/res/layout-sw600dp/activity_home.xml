@@ -44,8 +44,8 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingTop="24dp"
-            android:paddingBottom="22dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/header_container"
@@ -98,7 +98,7 @@
             android:id="@+id/stats_grid"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="32dp"
             android:orientation="vertical"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
@@ -320,7 +320,7 @@
         <FrameLayout
             android:id="@+id/reenviar_container"
             android:layout_width="0dp"
-            android:layout_marginTop="80dp"
+            android:layout_marginTop="65dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
@@ -350,13 +350,87 @@
 
         </FrameLayout>
 
+        <!-- Sección de información de conexión al servidor -->
+        <LinearLayout
+            android:id="@+id/conexion_info_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reenviar_container"
+            android:gravity="center_horizontal"
+            app:layout_constraintWidth_max="400dp">
+
+            <!-- Última conexión de coordenadas -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ultima_conexion_coordenadas_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ultima_conexion_coordenadas"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="14sp"
+                    android:layout_gravity="center_horizontal"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/ultima_conexion_coordenadas_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/login_button_orange"
+                    android:textSize="16sp"
+                    android:layout_gravity="center_horizontal"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- Última conexión de novedades -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ultima_conexion_novedades_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ultima_conexion_novedades"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="14sp"
+                    android:layout_gravity="center_horizontal"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/ultima_conexion_novedades_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/login_button_orange"
+                    android:textSize="16sp"
+                    android:layout_gravity="center_horizontal"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
         <!-- Overlay de loading para reenviar -->
         <LinearLayout
             android:id="@+id/reenviar_loading_container"
             android:layout_width="match_parent"
             android:layout_height="49dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="40dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
             android:gravity="center"
@@ -395,7 +469,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintVertical_bias="1.0"
-            app:layout_constraintTop_toBottomOf="@id/reenviar_container"
+            app:layout_constraintTop_toBottomOf="@id/conexion_info_container"
             app:layout_constraintWidth_max="600dp">
 
             <!-- Botón Cerrar sesión -->

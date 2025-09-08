@@ -27,6 +27,7 @@ public class HomeActivity extends AppCompatActivity {
     private View reenviarLoadingContainer;
     private TextView reenviarLoadingText;
     private MaterialButton reenviarButton;
+    private TextView ultimaConexionCoordenadasValue, ultimaConexionNovedadesValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +69,8 @@ public class HomeActivity extends AppCompatActivity {
         reenviarLoadingContainer = findViewById(R.id.reenviar_loading_container);
         reenviarLoadingText = findViewById(R.id.reenviar_loading_text);
         reenviarButton = findViewById(R.id.reenviar_button);
+        ultimaConexionCoordenadasValue = findViewById(R.id.ultima_conexion_coordenadas_value);
+        ultimaConexionNovedadesValue = findViewById(R.id.ultima_conexion_novedades_value);
     }
 
     private void configureUIForCompany() {
@@ -121,6 +124,10 @@ public class HomeActivity extends AppCompatActivity {
         imagenesCount.setText(String.valueOf(homeData.getImagenesPendientes()));
         recorridosAceptarCount.setText(String.valueOf(homeData.getRecorridosSinAceptar()));
         recorridosCerrarCount.setText(String.valueOf(homeData.getRecorridosSinCerrar()));
+        
+        // Mostrar información de última conexión
+        ultimaConexionCoordenadasValue.setText(homeData.getUltimaConexionCoordenadas());
+        ultimaConexionNovedadesValue.setText(homeData.getUltimaConexionNovedades());
     }
 
     private void startReenviarPendientesFlow() {

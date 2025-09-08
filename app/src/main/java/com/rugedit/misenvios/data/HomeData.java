@@ -10,6 +10,8 @@ public class HomeData {
     private int imagenesPendientes;
     private int recorridosSinAceptar;
     private int recorridosSinCerrar;
+    private String ultimaConexionCoordenadas;
+    private String ultimaConexionNovedades;
 
     public HomeData(String username, String selectedCompany) {
         this.username = username;
@@ -19,6 +21,10 @@ public class HomeData {
         this.imagenesPendientes = 10;
         this.recorridosSinAceptar = 2;
         this.recorridosSinCerrar = 1;
+        
+        // Datos de prueba para última conexión (formato: ##/##/#### ##:## Hs)
+        this.ultimaConexionCoordenadas = "15/12/2024 14:30 Hs";
+        this.ultimaConexionNovedades = "15/12/2024 14:25 Hs";
     }
 
     // Getters
@@ -28,6 +34,8 @@ public class HomeData {
     public int getImagenesPendientes() { return imagenesPendientes; }
     public int getRecorridosSinAceptar() { return recorridosSinAceptar; }
     public int getRecorridosSinCerrar() { return recorridosSinCerrar; }
+    public String getUltimaConexionCoordenadas() { return ultimaConexionCoordenadas; }
+    public String getUltimaConexionNovedades() { return ultimaConexionNovedades; }
 
     // Método para verificar si es empresa FLASH
     public boolean isFlashCompany() {
