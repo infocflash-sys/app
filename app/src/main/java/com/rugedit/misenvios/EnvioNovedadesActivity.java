@@ -166,13 +166,6 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         vinculoAutoComplete.setOnClickListener(v -> {
             vinculoAutoComplete.showDropDown();
         });
-        
-        // Mostrar dropdown al obtener foco
-        vinculoAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus) {
-                vinculoAutoComplete.showDropDown();
-            }
-        });
     }
 
     private void setupActivityResultLauncher() {
@@ -247,10 +240,15 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
             enviarNovedad();
         });
 
-        // Listener de foco para autoscroll al mostrar el teclado
-        View.OnFocusChangeListener autoScrollListener = (view, hasFocus) -> {
+        // Listener de foco combinado para autoscroll Y dropdown
+        View.OnFocusChangeListener combinedFocusListener = (view, hasFocus) -> {
             if (hasFocus) {
-                // Pequeño retraso para dar tiempo a que el teclado aparezca y el layout se ajuste
+                // Lógica específica para AutoCompleteTextView
+                if (view.getId() == R.id.vinculo_autocomplete) {
+                    ((AutoCompleteTextView) view).showDropDown();
+                }
+
+                // Lógica de autoscroll para todos los campos
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
                     Rect rect = new Rect(0, 0, view.getWidth(), view.getHeight());
                     view.requestRectangleOnScreen(rect, false);
@@ -258,9 +256,10 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
             }
         };
 
-        vinculoAutoComplete.setOnFocusChangeListener(autoScrollListener);
-        dniInput.setOnFocusChangeListener(autoScrollListener);
-        nombreInput.setOnFocusChangeListener(autoScrollListener);
+        // Aplicar el listener combinado a todos los campos
+        vinculoAutoComplete.setOnFocusChangeListener(combinedFocusListener);
+        dniInput.setOnFocusChangeListener(combinedFocusListener);
+        nombreInput.setOnFocusChangeListener(combinedFocusListener);
     }
 
 
