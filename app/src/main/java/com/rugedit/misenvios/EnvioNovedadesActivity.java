@@ -243,9 +243,6 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         // Listener de foco combinado para autoscroll Y dropdown
         View.OnFocusChangeListener combinedFocusListener = (view, hasFocus) -> {
             if (hasFocus) {
-                // --- DIAGNOSTIC ---
-                Toast.makeText(EnvioNovedadesActivity.this, "Focus on: " + view.getClass().getSimpleName(), Toast.LENGTH_SHORT).show();
-
                 // Lógica específica para AutoCompleteTextView
                 if (view.getId() == R.id.vinculo_autocomplete) {
                     ((AutoCompleteTextView) view).showDropDown();
@@ -253,12 +250,10 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
 
                 // Lógica de autoscroll para todos los campos
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                    // --- DIAGNOSTIC ---
-                    Toast.makeText(EnvioNovedadesActivity.this, "Scrolling now...", Toast.LENGTH_SHORT).show();
-
-                    Rect rect = new Rect(0, 0, view.getWidth(), view.getHeight());
-                    view.requestRectangleOnScreen(rect, false);
-                }, 300); // Aumentar retraso para diagnóstico
+                    ScrollView mainScrollView = findViewById(R.id.main_scroll_view);
+                    // Usamos smoothScrollTo para un desplazamiento más directo y fiable
+                    mainScrollView.smoothScrollTo(0, view.getBottom());
+                }, 300);
             }
         };
 
