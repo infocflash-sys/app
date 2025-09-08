@@ -250,9 +250,10 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
 
                 // Lógica de autoscroll para todos los campos
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                    ScrollView mainScrollView = findViewById(R.id.main_scroll_view);
-                    // Usamos smoothScrollTo para un desplazamiento más directo y fiable
-                    mainScrollView.smoothScrollTo(0, view.getBottom());
+                    // El objetivo del scroll debe ser el contenedor (TextInputLayout), no el campo de texto interno.
+                    View parentView = (View) view.getParent();
+                    Rect rect = new Rect(0, 0, parentView.getWidth(), parentView.getHeight());
+                    parentView.requestRectangleOnScreen(rect, false);
                 }, 300);
             }
         };
