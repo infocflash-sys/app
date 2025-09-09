@@ -23,7 +23,7 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
-import com.rugedit.misenvios.data.TestLoginData;
+
 import com.rugedit.misenvios.utils.CompanyUIHelper;
 
 import java.util.Arrays;
@@ -53,6 +53,8 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
     private String selectedPieza;
     private boolean imagenCargada = false;
     private List<String> vinculos;
+    private Handler dropdownHandler = new Handler(Looper.getMainLooper());
+    private Runnable showDropdownRunnable;
 
 
     // ActivityResultLauncher para la cámara
@@ -138,16 +140,34 @@ public class EnvioNovedadesActivity extends AppCompatActivity {
         vinculoAutoComplete.setAdapter(vinculoAdapter);
         vinculoAutoComplete.setThreshold(1); // Mostrar todas las opciones al tocar el campo
 
-        // Mostrar dropdown al tocar el campo
+        // Runnable para mostrar el dropdown
+        showDropdownRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (vinculoAutoComplete.isFocused() || vinculoAutoComplete.isPressed()) { // Verifica si aún debe mostrarse
+                    vinculoAutoComplete.showDropDown();
+                }
+            }
+        };
+
+        // Mostrar dropdown al tocar el campo con retraso
         vinculoAutoComplete.setOnClickListener(v -> {
-            vinculoAutoComplete.showDropDown();
+            // Cancela cualquier ejecución pendiente anterior para evitar múltiples aperturas
+            dropdownHandler.removeCallbacks(showDropdownRunnable);
+            // Publica el runnable con un retraso
+            dropdownHandler.postDelayed(showDropdownRunnable, 300); // 300 ms de retraso,
         });
 
-        // Mostrar dropdown al obtener foco
+        // Mostrar dropdown al obtener foco con retraso
         vinculoAutoComplete.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
-                vinculoAutoComplete.showDropDown();
-            }else {
+                // Cancela cualquier ejecución pendiente anterior
+                dropdownHandler.removeCallbacks(showDropdownRunnable);
+                // Publica el runnable con un retraso
+                dropdownHandler.postDelayed(showDropdownRunnable, 300); // 200 ms de retraso,
+            } else {
+                // Si pierde el foco, cancela cualquier intento pendiente de mostrar el dropdown
+                dropdownHandler.removeCallbacks(showDropdownRunnable);
                 String enteredText = vinculoAutoComplete.getText().toString();
                 if (!vinculos.contains(enteredText)) {
                     vinculoAutoComplete.setText("");
