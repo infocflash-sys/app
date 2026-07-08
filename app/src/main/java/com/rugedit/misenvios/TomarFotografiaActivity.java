@@ -200,16 +200,14 @@ public class TomarFotografiaActivity extends AppCompatActivity {
                 }
                         Log.d("TomarFotografia", "Imagen guardada en: " + capturedUri.toString());
 
-                        // B1: Redimensionar y comprimir la imagen para reducir tamaño
-                        // Se procesa en un hilo separado para no bloquear la UI
-                        new Thread(() -> {
-                            boolean procesado = ImageUtils.resizeAndCompress(photoFile, TomarFotografiaActivity.this);
-                            if (procesado) {
-                                Log.d("TomarFotografia", "Imagen redimensionada y comprimida exitosamente");
-                            } else {
-                                Log.w("TomarFotografia", "No se pudo procesar la imagen, se usará la original");
-                            }
-                        }).start();
+                        // B1: Redimensionar y comprimir ANTES de mostrar la preview
+                        // para que la preview cargue la imagen ya comprimida
+                        boolean procesado = ImageUtils.resizeAndCompress(photoFile, TomarFotografiaActivity.this);
+                        if (procesado) {
+                            Log.d("TomarFotografia", "Imagen redimensionada y comprimida exitosamente");
+                        } else {
+                            Log.w("TomarFotografia", "No se pudo procesar la imagen, se usará la original");
+                        }
 
                         showCapturedImage(capturedUri);
             }
