@@ -54,6 +54,7 @@
 
             <!-- Título centrado -->
             <TextView
+                android:id="@+id/titulo_recorridos"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -239,6 +240,27 @@
                 app:iconPadding="2dp"
                 android:maxLines="1"
                 app:iconTint="@color/button_text_color_selector" />
+            <!-- Botón Actualizar -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/aceptar_button"
+                style="@style/Widget.Misenvios.Button"
+                app:icon="@drawable/icono_actualizar"
+                android:textColor="@color/button_text_color_selector"
+                app:iconTint="@color/button_text_color_selector"
+                android:backgroundTint="@color/login_button_orange"
+
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:maxLines="1"
+                android:text="@string/aceptar_ruta"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:iconGravity="textStart"
+                app:iconPadding="2dp"
+                />
 
         </LinearLayout>
 

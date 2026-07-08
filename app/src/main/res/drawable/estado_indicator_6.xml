@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Capa 1: El círculo de fondo -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/button_mostaza" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/black" />
+        </shape>
+    </item>
+
+    <!-- Capa 2: La tilde (checkmark) encima del círculo -->
+    <!-- El atributo 'gravity' centra la tilde dentro del círculo -->
+    <!-- Los atributos 'top', 'bottom', 'left', 'right' añaden un padding para que la tilde sea más pequeña que el círculo -->
+    <item
+        android:drawable="@drawable/ic_check_white"
+        android:gravity="center"
+        android:top="4dp"
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"/>
+
+</layer-list>

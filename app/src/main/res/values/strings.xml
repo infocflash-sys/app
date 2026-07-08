@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">misenvios</string>
+    <string name="app_name">GrupoFlash</string>
     
     <!-- Login Activity -->
     <string name="grupo_flash_logo">Logo GRUPO FLASH</string>
     <string name="inicio_sesion">INICIO DE SESIÓN</string>
-    <string name="nombre_usuario">Nombre de usuario</string>
+    <string name="nombre_usuario">Mail</string>
     <string name="contrasena">Contraseña</string>
     <string name="seleccionar_empresa">Seleccionar empresa</string>
     <string name="flash_logo">Logo FLASH</string>
@@ -80,16 +80,34 @@
     <string name="guardar">Guardar</string>
     <string name="imagen_capturada">Imagen capturada por la cámara</string>
     <string name="informacion_estados">Información de estados</string>
-    <string name="estado_1_descripcion">Pendiente de entrega</string>
-    <string name="estado_2_descripcion">En tránsito</string>
-    <string name="estado_3_descripcion">Entregado</string>
-    <string name="estado_4_descripcion">Devuelto</string>
-    <string name="estado_5_descripcion">Con novedad</string>
+
+    <string name="estado_1_descripcion">Disponible para registrar estado</string>
+    <string name="estado_2_descripcion">En cola para registrar estado</string>
+    <string name="estado_3_descripcion">Estado pendiente de envío</string>
+    <string name="estado_4_descripcion">Ruta disponible para aceptar</string>
+    <string name="estado_5_descripcion">Error al registrar estado</string>
+
     <string name="estado_6_descripcion">Enviado</string>
     
     <!-- Strings para información de conexión al servidor -->
     <string name="ultima_conexion_coordenadas">Última conexión de coordenadas al servidor:</string>
     <string name="ultima_conexion_novedades">Última conexión novedades a servidor:</string>
     <string name="fecha_hora_formato">##/##/#### ##:## Hs</string>
+
+    <!-- alerta_activar_gps -->
+    <string name="titulo_aagps">Activar GPS para seguir usando esta aplicacion.</string>
+    <string name="mensaje_aagps">GPS no está activado, ve al menu de ajustes y activa el GPS.</string>
+    <string name="configurar_aagps">Configurar</string>
+    <string name="cerrar_aagps">"Cerrar aplicacion"</string>
+    <string name="permission_rationale_title">Permiso de Ubicación Necesario</string>
+    <string name="permission_rationale_message">"Mis Envíos" necesita acceso a tu ubicación en segundo plano para registrar el recorrido de tus entregas, incluso cuando la aplicación no está en pantalla. Esto es fundamental para el seguimiento de los paquetes.</string>
+    <string name="ok">De acuerdo</string>
+    <string name="cancel">Cancelar</string>
+    <string name="aceptar">aceptar</string>
+    <string name="aceptar_ruta">Aceptar ruta</string>
+    <string name="gestion">Gestion</string>
+    <string name="cerrar">cerrar</string>
+    <string name="grabar_audio">grabar_audio</string>
+
 
 </resources>

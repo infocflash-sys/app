@@ -1,0 +1,17 @@
+<!-- res/drawable/ic_check_white.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Path para una tilde con curvas suaves -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/white"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.5,12.5 C6,14.5 9,18 9,18 C11,15.5 17,8 19.5,6.5" />
+
+</vector>

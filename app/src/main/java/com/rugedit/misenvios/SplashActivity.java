@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.VideoView;
@@ -17,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
  * Implementa diseño edge-to-edge para una experiencia visual moderna
  */
 public class SplashActivity extends AppCompatActivity {
+    private static final int VIDEO_TIMEOUT = 4000; // Tiempo máximo para esperar el video
 
     private VideoView videoView;
     private ProgressBar loadingIndicator;
@@ -43,41 +45,37 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void setupVideo() {
-        // Mostrar indicador de carga mientras se prepara el video
         loadingIndicator.setVisibility(View.VISIBLE);
-        
-        // Configurar el video desde recursos raw
+
         String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.intro;
         videoView.setVideoURI(Uri.parse(videoPath));
-        
-        // Configurar listeners del video
-        videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-            @Override
-            public void onPrepared(MediaPlayer mp) {
-                loadingIndicator.setVisibility(View.GONE);
-                mp.setLooping(false); // No repetir el video
-                mp.start(); // Iniciar reproducción automáticamente
-            }
-        });
-        
-        videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-            @Override
-            public void onCompletion(MediaPlayer mp) {
-                // Transición automática después de completar el video
+
+        // Timeout de respaldo por si el video no responde
+        handler.postDelayed(() -> {
+            if (!videoView.isPlaying()) {
+                Log.e("SplashActivity", "Timeout: el video no inició a tiempo");
                 navigateToLogin();
             }
+        }, VIDEO_TIMEOUT);
+
+        videoView.setOnPreparedListener(mp -> {
+            handler.removeCallbacksAndMessages(null); // Cancelar timeout si se prepara bien
+            loadingIndicator.setVisibility(View.GONE);
+            mp.setLooping(false);
+            mp.start();
         });
-        
-        videoView.setOnErrorListener(new MediaPlayer.OnErrorListener() {
-            @Override
-            public boolean onError(MediaPlayer mp, int what, int extra) {
-                // En caso de error, mostrar indicador y transicionar después de un delay
-                loadingIndicator.setVisibility(View.VISIBLE);
-                handler.postDelayed(() -> navigateToLogin(), SPLASH_DELAY);
-                return true;
-            }
+
+        videoView.setOnCompletionListener(mp -> navigateToLogin());
+
+        videoView.setOnErrorListener((mp, what, extra) -> {
+            Log.e("SplashActivity", "Error al reproducir video: " + what + ", extra: " + extra);
+            handler.removeCallbacksAndMessages(null);
+            loadingIndicator.setVisibility(View.VISIBLE);
+            handler.postDelayed(this::navigateToLogin, SPLASH_DELAY);
+            return true;
         });
     }
+
 
     private void navigateToLogin() {
         // Crear intent para ir a la pantalla de login

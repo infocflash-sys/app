@@ -72,9 +72,15 @@
                     android:gravity="center" />
 
                 <!-- Espacio para mantener el título centrado -->
-                <View
+                <ImageButton
+                    android:id="@+id/microphone_button"
                     android:layout_width="48dp"
-                    android:layout_height="48dp" />
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_microphone"
+                    android:contentDescription="@string/grabar_audio"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:padding="12dp"
+                    app:tint="@color/black" />
 
             </LinearLayout>
 
@@ -89,7 +95,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/nav_container"
-                app:layout_constraintBottom_toTopOf="@+id/legend_container"
+                app:layout_constraintBottom_toTopOf="@+id/gestion_button"
                 app:layout_constraintWidth_max="400dp">
 
                 <!-- Header de la tabla -->
@@ -190,91 +196,114 @@
 
             </LinearLayout>
 
-            <!-- Leyenda de colores -->
+        <!-- NUEVO Botón de Gestión, ocupando todo el ancho arriba de la sección inferior -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/gestion_button"
+            style="@style/Widget.Misenvios.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/green"
+            android:text="@string/gestion"
+            android:textColor="@color/button_text_color_selector"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:icon="@drawable/icono_novedades"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/button_text_color_selector"
+            app:layout_constraintBottom_toTopOf="@id/legend_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Leyenda de colores (MITAD IZQUIERDA INFERIOR) -->
+        <LinearLayout
+            android:id="@+id/legend_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/actualizar_button"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <!-- Leyenda para recorrido aceptado -->
             <LinearLayout
-                android:id="@+id/legend_container"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginBottom="12dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintBottom_toTopOf="@id/actualizar_button"
-                app:layout_constraintWidth_max="400dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
 
-                <!-- Leyenda para recorrido aceptado -->
-                <LinearLayout
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/color_indicator_aceptado"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="8dp">
-
-                    <View
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:background="@drawable/color_indicator_aceptado"
-                        android:layout_marginEnd="8dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/recorrido_aceptado_gestion"
-                        android:textColor="@color/text_primary_light"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
-
-                <!-- Leyenda para recorrido pendiente -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <View
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:background="@drawable/color_indicator_pendiente"
-                        android:layout_marginEnd="8dp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/recorrido_pendiente"
-                        android:textColor="@color/text_primary_light"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
+                    android:text="@string/recorrido_aceptado_gestion"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
-            <!-- Botón Actualizar -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/actualizar_button"
-                style="@style/Widget.Misenvios.Button"
-                android:layout_width="0dp"
+            <!-- Leyenda para recorrido pendiente -->
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:text="@string/actualizar"
-                android:textColor="@color/button_text_color_selector"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:backgroundTint="@color/login_button_orange"
-                app:icon="@drawable/icono_actualizar"
-                app:iconGravity="textStart"
-                app:iconPadding="8dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                app:iconTint="@color/button_text_color_selector"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintWidth_max="400dp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/color_indicator_pendiente"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/recorrido_pendiente"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Botón Actualizar (MITAD DERECHA INFERIOR) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/actualizar_button"
+            style="@style/Widget.Misenvios.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="24dp"
+            android:backgroundTint="@color/login_button_orange"
+            android:text="@string/actualizar"
+            android:textColor="@color/button_text_color_selector"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:icon="@drawable/icono_actualizar"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/button_text_color_selector"
+            app:layout_constraintBottom_toBottomOf="@id/legend_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/legend_container"
+            app:layout_constraintTop_toTopOf="@id/legend_container" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </ScrollView>
+

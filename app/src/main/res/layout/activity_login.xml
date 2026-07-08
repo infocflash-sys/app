@@ -61,6 +61,7 @@
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:maxLines="1" />
+            <!-- android:text="correflash2017@gmail.com" -->
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -86,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
                 android:maxLines="1" />
-
+            <!-- android:text="CarteroX" -->
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView

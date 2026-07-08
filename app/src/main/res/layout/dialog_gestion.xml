@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center">
+
+    <ImageButton
+        android:id="@+id/dialog_button_close"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_gravity="top|end"
+        app:tint="?android:attr/textColorSecondary"
+        android:contentDescription="@string/cerrar" />
+    <!-- Icono opcional -->
+    <ImageView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/icono_novedades"
+        android:layout_gravity="center_horizontal"
+        app:tint="?attr/colorPrimary"
+        android:layout_marginBottom="16dp" />
+
+    <!-- TextView donde se mostrará el mensaje dinámico -->
+    <TextView
+        android:id="@+id/dialog_message_textview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Gestion Del Dia"
+        android:textSize="16sp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:layout_marginBottom="24dp" /> <!-- Añadido margen inferior para separar del contenedor de botones -->
+
+    <!-- Contenedor horizontal para los botones -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- Botón de Inicio (a la derecha) -->
+        <Button
+            android:id="@+id/dialog_button_inicio"
+            android:background="@drawable/login_button_background"
+            app:backgroundTint="@color/green"
+
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="INICIO DE GESTION"
+            android:textColor="@color/text_primary_dark"
+            android:layout_marginEnd="8dp"
+            /> <!-- Estilo de botón principal -->
+        <!--
+            android:enabled="false"
+            app:backgroundTint="@color/green"
+            android:background="@drawable/login_button_background"
+        -->
+        <!-- Botón de Fin (a la izquierda) -->
+        <Button
+            android:id="@+id/dialog_button_fin"
+            android:background="@drawable/login_button_background"
+            app:backgroundTint="@color/error_red"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="FIN DE GESTION"
+            android:textColor="@color/text_primary_dark"
+            android:layout_marginEnd="8dp"
+            /> <!-- Margen para separar los botones -->
+
+    </LinearLayout>
+</LinearLayout>

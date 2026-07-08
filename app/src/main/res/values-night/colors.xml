@@ -20,4 +20,5 @@
     <color name="pendiente">#404040</color>
     <color name="pendiente_pressed">#6F6562</color>
     <color name="pendiente_focused">#6F6562</color>
+    <color name="polyline_color">#00F500</color>
 </resources>

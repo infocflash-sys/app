@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">GrupoFlash</string>
+
+    <!-- Login Activity -->
+    <string name="grupo_flash_logo">GRUPO FLASH Logo</string>
+    <string name="inicio_sesion">LOGIN</string>
+    <string name="nombre_usuario">Email</string>
+    <string name="contrasena">Password</string>
+    <string name="seleccionar_empresa">Select company</string>
+    <string name="flash_logo">FLASH Logo</string>
+    <string name="flash_logistica">FLASH Logistics &amp; Postal</string>
+    <string name="misenvios_logo">MYSHIPMENTS Logo</string>
+    <string name="misenvios_logistica">MYSHIPMENTS CUSTOM LOGISTICS</string>
+    <string name="error_credenciales">Incorrect username or password</string>
+    <string name="ingresar">Login</string>
+    <string name="problemas_ingresar">Having trouble logging in? Tap here.</string>
+    <string name="verificando_credenciales">Verifying credentials...</string>
+
+    <!-- Home Activity -->
+    <string name="company_logo">Company logo</string>
+    <string name="bienvenido">Welcome</string>
+    <string name="menu_principal">Main menu</string>
+    <string name="reenviar_pendientes">Resend pending items to server</string>
+    <string name="recorrido">Route</string>
+    <string name="pendientes">Pending</string>
+    <string name="vencimiento">Expiration</string>
+    <string name="actualizar">Update</string>
+    <string name="recorrido_aceptado_gestion">Route accepted in management</string>
+    <string name="recorrido_pendiente">Pending route</string>
+    <string name="cerrar_sesion">Log out</string>
+    <string name="privacy_policies">Privacy &amp; Policies</string>
+
+    <!-- Statistics -->
+    <string name="novedades_sin_enviar">Unsent\nupdates</string>
+    <string name="imagenes_sin_enviar">Unsent\nimages</string>
+    <string name="recorridos_sin_aceptar">Routes\nnot accepted</string>
+    <string name="recorridos_sin_cerrar">Routes\nnot closed</string>
+
+    <!-- Icons -->
+    <string name="icono_novedades">Updates icon</string>
+    <string name="icono_foto">Photo icon</string>
+    <string name="icono_aceptar">Accept icon</string>
+    <string name="icono_recorrido">Route icon</string>
+    <string name="volver">Back</string>
+    <string name="cargando_recorridos">Loading routes...</string>
+    <string name="actualizando_datos">Updating data...</string>
+    <string name="reenviando">Resending...</string>
+    <string name="luego_a_completarse">To be completed later</string>
+
+    <!-- Routes Activity -->
+    <string name="recorridos">Routes</string>
+    <string name="buscar">Search</string>
+    <string name="pieza">Item</string>
+    <string name="destinatario">Recipient</string>
+    <string name="localidad">Location</string>
+    <string name="cargando_piezas">Loading items...</string>
+    <string name="ver_en_mapa">View on map</string>
+    <string name="mapa">Map</string>
+    <string name="buscar_hint">Search...</string>
+    <string name="label_pieza">Item: %1$s</string>
+    <string name="label_destinatario">Recipient: %1$s</string>
+    <string name="label_domicilio">Address: %1$s</string>
+    <string name="label_localidad">Location: %1$s</string>
+
+    <!-- Updates Activity -->
+    <string name="envio_de_novedades">Send updates</string>
+    <string name="estado">Status</string>
+    <string name="vinculo">Link</string>
+    <string name="datos_de_recepcion">Reception data</string>
+    <string name="dni">ID</string>
+    <string name="nombre">Name</string>
+    <string name="fecha_de_nacimiento">Date of birth</string>
+    <string name="tomar_fotografia">Take photo</string>
+    <string name="enviar">Send</string>
+    <string name="imagen_cargada_correctamente">Image uploaded successfully.</string>
+    <string name="imagen_no_cargada">Image upload failed. Please try again.</string>
+    <string name="cargando_imagen">Uploading image...</string>
+    <string name="descripcion_icono_buscar">Search in route list</string>
+    <string name="guardar">Save</string>
+    <string name="imagen_capturada">Image captured by camera</string>
+
+    <string name="informacion_estados">Status Information</string>
+    <string name="estado_1_descripcion">Available to set status</string>
+    <string name="estado_2_descripcion">Queued to set status</string>
+    <string name="estado_3_descripcion">Status pending to be sent</string>
+    <string name="estado_4_descripcion">Route available to be accepted</string>
+    <string name="estado_5_descripcion">Failed to set status</string>
+    <string name="estado_6_descripcion">Sent</string>
+
+    <!-- Server connection info -->
+    <string name="ultima_conexion_coordenadas">Last coordinates connection to server:</string>
+    <string name="ultima_conexion_novedades">Last updates connection to server:</string>
+    <string name="fecha_hora_formato">##/##/#### ##:## Hs</string>
+
+    <!-- alerta_activar_gps -->
+    <string name="titulo_aagps">Activate GPS to continue using this application.</string>
+    <string name="mensaje_aagps">GPS no está activado, ve al menu de ajustes y activa el GPS.</string>
+    <string name="configurar_aagps">Configurar</string>
+    <string name="cerrar_aagps">"Cerrar aplicacion"</string>
+    <string name="permission_rationale_title">Location Permit Required</string>
+    <string name="permission_rationale_message">"Mis Envíos" requires background access to your location to track your deliveries, even when the app is not on screen. This is essential for tracking packages.</string>
+    <string name="ok">ok</string>
+    <string name="cancel">Cancel</string>
+    <string name="aceptar">acept</string>
+    <string name="aceptar_ruta">Accept route</string>
+
+
+
+
+
+
+
+
+
+
+
+
+</resources>

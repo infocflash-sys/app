@@ -56,6 +56,7 @@
                 app:tint="@color/text_primary_light" />
 
             <TextView
+                android:id="@+id/titulo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -143,6 +144,7 @@
                 android:completionThreshold="0"
                 android:dropDownWidth="wrap_content"
                 android:dropDownHeight="200dp"
+                android:dropDownVerticalOffset="0dp"
                 android:imeOptions="actionNext"
                 android:inputType="text"
                 android:nextFocusDown="@id/dni_input"

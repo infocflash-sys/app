@@ -23,26 +23,26 @@ public class MenuData {
      * Genera datos ficticios para demostración
      */
     private void generarDatosFicticios() {
-        recorridos.add(new RecorridoItem("451223", 15, "15hs 45m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("854123", 40, "12hs 20m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("853215", 43, "40hs 52m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("457869", 15, "15hs 45m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("207869", 8, "40hs 20m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("123456", 25, "8hs 30m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("789012", 12, "22hs 15m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("345678", 30, "5hs 10m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("901234", 18, "18hs 25m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("567890", 22, "11hs 40m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("451223", 15, "15hs 45m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("854123", 40, "12hs 20m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("853215", 43, "40hs 52m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("457869", 15, "15hs 45m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("207869", 8, "40hs 20m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("123456", 25, "8hs 30m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("789012", 12, "22hs 15m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("345678", 30, "5hs 10m", ESTADO_PENDIENTE));
-        recorridos.add(new RecorridoItem("901234", 18, "18hs 25m", ESTADO_ACEPTADO));
-        recorridos.add(new RecorridoItem("567890", 22, "11hs 40m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("451223", 15, 15, "15hs 45m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("854123", 40, 40, "12hs 20m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("853215", 43, 43, "40hs 52m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("457869", 15, 15, "15hs 45m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("207869", 8, 8, "40hs 20m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("123456", 25, 25, "8hs 30m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("789012", 12, 12, "22hs 15m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("345678", 30, 30, "5hs 10m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("901234", 18, 18, "18hs 25m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("567890", 22, 22, "11hs 40m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("451223", 15, 15, "15hs 45m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("854123", 40, 40, "12hs 20m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("853215", 43, 43, "40hs 52m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("457869", 15, 15, "15hs 45m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("207869", 8, 8, "40hs 20m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("123456", 25, 25, "8hs 30m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("789012", 12, 12, "22hs 15m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("345678", 30, 30, "5hs 10m", ESTADO_PENDIENTE));
+        recorridos.add(new RecorridoItem("901234", 18, 18, "18hs 25m", ESTADO_ACEPTADO));
+        recorridos.add(new RecorridoItem("567890", 22, 22, "11hs 40m", ESTADO_PENDIENTE));
     }
     
     public List<RecorridoItem> getRecorridos() {
@@ -55,22 +55,28 @@ public class MenuData {
     public static class RecorridoItem {
         private String codigo;
         private int pendientes;
+        private int totales;
         private String vencimiento;
         private String estado;
         
-        public RecorridoItem(String codigo, int pendientes, String vencimiento, String estado) {
+        public RecorridoItem(String codigo, int totales, int pendientes, String vencimiento, String estado) {
             this.codigo = codigo;
             this.pendientes = pendientes;
+            this.totales = totales;
             this.vencimiento = vencimiento;
             this.estado = estado;
+
         }
         
         public String getCodigo() {
             return codigo;
         }
-        
+
         public int getPendientes() {
             return pendientes;
+        }
+        public int getTotales() {
+            return totales;
         }
         
         public String getVencimiento() {

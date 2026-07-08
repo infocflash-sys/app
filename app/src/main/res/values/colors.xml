@@ -2,6 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="green">#3CAF50</color>
+    <color name="light_green_pastel">#D4EDDA</color> <!-- Verde muy suave, ideal para fondos de alerta de éxito -->
+    <color name="mint_green">#98FB98</color>       <!-- Verde menta, fresco y claro -->
+    <color name="tea_green">#D0F0C0</color>         <!-- Verde té, un tono pálido y agradable -->
+
+
+
     <color name="ic_launcher_background">#000000</color>
     
     <!-- Colores para la aplicación -->
@@ -12,6 +19,8 @@
     <color name="help_link_blue">#1F7CBF</color>
     <color name="button_disabled_gray">#838383</color>
     <color name="header_table_gray">#EFEFEF</color>
+    <color name="button_estado_confirmado">#007770</color>
+    <color name="button_mostaza">#aaaa00</color>
 
     
     <!-- Colores para modo oscuro -->
@@ -34,4 +43,7 @@
     <color name="pendiente">#FFFFFF</color>
     <color name="pendiente_pressed">#F0F0F0</color>
     <color name="pendiente_focused">#F5F5F5</color>
+    <color name="polyline_color">#00F500</color>
+
+
 </resources>
