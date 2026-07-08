@@ -102,20 +102,35 @@ public class MapaActivity extends AppCompatActivity {
         mMap = findViewById(R.id.map);
 
         // Configurar tiles (OpenStreetMap estándar)
-        mMap.setTileSource(TileSourceFactory.MAPNIK);
+        try {
+            mMap.setTileSource(TileSourceFactory.MAPNIK);
+        } catch (Exception e) {
+            android.util.Log.e(TAG, "Error configurando tile source", e);
+        }
 
         // Habilitar zoom con gestos
         mMap.setMultiTouchControls(true);
         mMap.setBuiltInZoomControls(false);
 
         // Configurar punto inicial (Tucumán, Argentina)
-        IMapController mapController = mMap.getController();
-        GeoPoint startPoint = new GeoPoint(-26.8328161, -65.2177742);
-        mapController.setZoom(10.0);
-        mapController.setCenter(startPoint);
+        try {
+            IMapController mapController = mMap.getController();
+            GeoPoint startPoint = new GeoPoint(-26.8328161, -65.2177742);
+            mapController.setZoom(10.0);
+            mapController.setCenter(startPoint);
+        } catch (Exception e) {
+            android.util.Log.e(TAG, "Error configurando posición inicial", e);
+        }
 
-        // Cargar datos del recorrido en el mapa
-        data_a_views();
+        // Retrasar la carga de datos para que el mapa termine de inicializarse
+        // y evitar ANR (Application Not Responding)
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            try {
+                data_a_views();
+            } catch (Exception e) {
+                android.util.Log.e(TAG, "Error al cargar datos en el mapa", e);
+            }
+        }, 500);
     }
 
     private void configureUIForCompany() {
