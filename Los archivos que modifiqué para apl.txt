@@ -1,0 +1,34 @@
+Los archivos que modifiqué para aplicar las optimizaciones de tamaño y peso de las imágenes son:
+1.
+TomarFotografiaActivity.java (Ubicación: misenvios 2/misenvios 2/app/src/main/java/com/rugedit/misenvios/TomarFotografiaActivity.java)
+◦
+Aquí configuré la resolución HD (1280x720) y la compresión de calidad al 70% directamente en el motor de la cámara (CameraX).
+2.
+EnviarTodosLosArchivos.java (Ubicación: misenvios 2/misenvios 2/app/src/main/java/com/rugedit/misenvios/webs/servicios/EnviarTodosLosArchivos.java)
+◦
+Aquí corregí el bucle de envío para que procese todas las fotos pendientes y añadí logs para monitorear el peso (en KB) de cada archivo antes de subirlo.
+
+
+EnviarTodosLosArchivos.java
+-3 +1
+He aplicado dos actualizaciones clave en tu código para reducir drásticamente el peso de las imágenes y optimizar el envío:
+1. Optimización en la Captura (TomarFotografiaActivity.java)
+He modificado la configuración de CameraX para que las fotos nazcan optimizadas. Antes, la app usaba la resolución máxima del sensor (que puede ser de 12MP, 50MP, etc.), generando archivos de varios megabytes.
+•
+Resolución HD (1280x720): He forzado esta resolución porque es más que suficiente para ver estados de paquetes o firmas, y reduce el tamaño inicial de la imagen.
+•
+Calidad al 70%: He ajustado la compresión JPEG al 70%. Esto reduce el peso del archivo casi a la mitad sin que el ojo humano note una pérdida de calidad significativa en este tipo de fotos.
+2. Mejora en el Proceso de Envío (EnviarTodosLosArchivos.java)
+He realizado dos ajustes en el servicio que sube las fotos al hosting:
+•
+Corrección de un Bug de Envío: Encontré un break en el código que hacía que la app solo enviara la primera foto que encontraba y se detuviera. Ahora enviará todas las imágenes pendientes en una sola ráfaga.
+•
+Monitoreo de Peso: Añadí un log detallado que te mostrará en la consola de Android Studio exactamente cuántos KB pesa cada imagen antes de ser enviada.
+Resultados esperados:
+•
+Antes: Imágenes de 3MB a 8MB.
+•
+Ahora: Imágenes de 200KB a 600KB (una reducción de hasta el 90%).
+•
+Beneficio: El hosting se llenará mucho más lento, el cartero gastará menos datos móviles y la subida será mucho más rápida, fallando menos en zonas de poca señal.
+¿Te gustaría que aplique también una conversión automática a WebP para reducir el peso un 30% adicional, o prefieres mantener el formato JPG por compatibilidad
